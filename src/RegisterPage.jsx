@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
-
 export function RegisterWindow(){
+
 
     const [formData, setFormData] = useState({
         email: "",
@@ -12,17 +13,21 @@ export function RegisterWindow(){
         confirmPassword:"",
     })
 
-     function handleSubmit(e){
+    const navigate = useNavigate();
+
+    async function handleSubmit(e){
         e.preventDefault();
         console.log("Form data logged: ");
         console.log(formData);
 
-        let info = register();
-        console.log(info);
+        let responseInfo =  await register();
     
+        if(responseInfo.success){
+            navigate("/login");  
+        }
+
 
     }
-
 
     async function register(){
 
@@ -59,15 +64,15 @@ export function RegisterWindow(){
 
    
     return (
-    <div className="w-screen h-screen bg-[#862a9b] bg-[linear-gradient(269deg,rgba(134,42,155,1)_34%,rgba(87,87,199,1)_87%,rgba(83,119,237,1)_100%)]">
+    <div className="w-screen h-screen bg-sky-950">
        
 
         <form 
             className="loginWrapper flex flex-col gap-7 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                        shadow-2xl shadow-purple-950 p-15 pl-8 pr-8 w-md rounded-3xl bg-white"
+                         p-15 pl-8 pr-8 w-md rounded-3xl bg-[#dbc5b7] text-sky-950" 
             onSubmit={handleSubmit}>
 
-            <h1 className="text-3xl text-center">Register to chat</h1>
+            <h1 className="text-3xl font-bold text-center">Register to chat</h1>
 
             <input 
                 type="text" 
@@ -76,7 +81,7 @@ export function RegisterWindow(){
                 name="email"
                 value={formData.email}
                 placeholder="Email" 
-                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-black p-3 focus:outline-blue-600 focus:outline-2"
+                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-sky-950 p-3 focus:outline-sky-800 focus:outline-2"
             />
             <input 
                 type="text" 
@@ -85,7 +90,7 @@ export function RegisterWindow(){
                 id="nameInput" 
                 name="username"
                 placeholder="Username" 
-                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-black p-3 focus:outline-blue-600 focus:outline-2"
+                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-sky-950 p-3 focus:outline-sky-800focus:outline-2"
             />
             <input 
                 type="password" 
@@ -94,7 +99,7 @@ export function RegisterWindow(){
                 id="passwordInput" 
                 name="password"
                 placeholder="Password" 
-                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-black p-3 focus:outline-blue-600 focus:outline-2"
+                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-sky-950 p-3 focus:outline-sky-800 focus:outline-2"
             />
             <input 
                 type="password" 
@@ -103,12 +108,12 @@ export function RegisterWindow(){
                 id="ConfirmPasswordInput" 
                 name="confirmPassword"
                 placeholder="Confirm password" 
-                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-black p-3 focus:outline-blue-600 focus:outline-2"
+                className="shadow-md rounded-sm shadow-black-700 outline-1 outline-sky-950 p-3 focus:outline-sky-800 focus:outline-2"
             />
 
             <button className="
-            rounded-sm outline-1 outline-white p-3 hover:scale-105 hover:cursor-pointer 
-            hover:font-bold bg-purple-600 text-white font-bold transition-all duration-100 ease-in-out"
+            rounded-sm outline-1 outline-[#dbc5b7] p-3 hover:scale-105 hover:cursor-pointer 
+            hover:font-bold bg-sky-950  text-[#dbc5b7] font-bold transition-all duration-100 ease-in-out"
             type="submit">
                 
                 Register

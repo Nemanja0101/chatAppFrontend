@@ -1,0 +1,42 @@
+import { Link } from "react-router-dom"
+import { useAuth } from "../context/AuthContext";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
+
+export default function HomePageComp(){
+
+    const userInfo = useAuth();
+
+    console.log(userInfo.user);
+    return ( 
+    <>
+
+        <Header></Header>
+
+        {
+            userInfo.user ? 
+            ( <p> Hello user! </p> ) 
+            : (
+                <div className="flex flex-row gap-5 mt-3 p-2">
+                    <Link to="/register" className="bg-sky-950 text-[#dbc5b7] rounded-sm pt-2 pl-4 pr-4 pb-2 text-2xl font-bold
+                    transition delay-150 duration-250 ease-in-out hover:-translate-y-1 hover:scale-105">A link to register page</Link>
+                    <Link to="/login" className="bg-sky-950 text-[#dbc5b7] rounded-sm pt-2 pl-4 pr-4 pb-2 text-2xl font-bold
+                    transition delay-100 duration-150 ease-in hover:-translate-y-1 hover:scale-105">A link to login page</Link>
+                </div>
+            )
+        }
+      
+
+    </>)
+
+}
+
+function Header() {
+
+    return (
+        <div className="w-screen p-5 bg-sky-950 relative top-0 left-0 text-[#dbc5b7] flex justify-center align-middle">
+            <p className="flex justify-center align-middle text-4xl font-bold">Home Page</p>
+        </div>
+    )
+
+}
