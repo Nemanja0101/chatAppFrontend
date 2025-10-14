@@ -7,6 +7,7 @@ export default function HomePageComp(){
 
     const userInfo = useAuth();
 
+    console.log(userInfo);
     console.log(userInfo.user);
     return ( 
     <>
@@ -33,9 +34,17 @@ export default function HomePageComp(){
 
 function Header() {
 
+    const userInfo = useAuth();
+    const username = userInfo?.user?.username;
+
+
     return (
-        <div className="w-screen p-5 bg-sky-950 relative top-0 left-0 text-[#dbc5b7] flex justify-center align-middle">
+        <div className="w-screen p-5 bg-sky-950 relative top-0 left-0 text-[#dbc5b7] flex justify-around items-center">
+            <div></div>
             <p className="flex justify-center align-middle text-4xl font-bold">Home Page</p>
+            <div className="text-2xl font flex justify-center items-center">
+                {username || "Loading..."}
+            </div>
         </div>
     )
 
