@@ -14,8 +14,7 @@ export function LoginWindow(){
 
     async function handleSubmit(e){
         e.preventDefault();
-        console.log("Form data logged: ");
-        console.log(formData);
+        console.log("Form data logged: ", formData);
 
         let responseInfo =  await login();
     
@@ -28,6 +27,8 @@ export function LoginWindow(){
 
     async function login(){
 
+        console.log("I AM HITTING: ", `${baseUrl}/api/v1/auth/login`);
+
         const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
             method: "POST",
             headers: {
@@ -36,7 +37,7 @@ export function LoginWindow(){
             body: JSON.stringify(
                 {
                 email: formData.email,
-                password:formData.password,
+                password: formData.password,
             }),
             credentials: "include"
         })
