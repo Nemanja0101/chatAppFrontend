@@ -8,7 +8,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import { LoginWindow } from './pages/LoginPage.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import ChatPanel from './pages/ChatPanel.jsx'
-import ProtectedRoute from './routes/ProtectedRoute.jsx'
+import { StompProvider } from './context/StompContext.jsx'
 
 const router = createBrowserRouter([
   {
@@ -26,11 +26,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/chatPanel",
-    element: (
-         <ProtectedRoute>
-            <ChatPanel/>
-         </ProtectedRoute>
-    )
+    element: <ChatPanel/>
   }
 
 ]);
@@ -39,7 +35,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <StompProvider>
+        <RouterProvider router={router} />
+      </StompProvider>
     </AuthProvider>
   </StrictMode>,
 )

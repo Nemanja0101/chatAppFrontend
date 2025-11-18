@@ -1,0 +1,79 @@
+import { Client } from "@stomp/stompjs";
+import SockJS from "sockjs-client";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
+
+//create context
+const StompContext = createContext();
+
+export const StompProvider = ({ children }) => {
+
+    const clientRef = useRef(null);
+    const [connected, setConnected] = useState(false);
+
+
+    useEffect(()=>{
+
+        //establish a connection
+
+        const client = new Client({
+            webSocketFactory : ()=> new SockJS(`${baseUrl}/chatconn`),
+            connectionTimeout : 5000,
+            debug : (message) => console.log("Custom debug message received: ", message)
+
+        })
+
+        //frame here refers to the CONNECT frame received from the stomp
+        //message broker on the server side
+        client.onConnect = (frame) => {
+            console.log("Connected to borker, session ID: ", frame.headers['session']);
+
+            setConnected(true);
+
+            //Maybe subscribe immediately
+            client.subscribe("/topic/messages", (msg)=>{
+                console.log("Message received:", JSON.parse(msg.body));
+            })
+        }
+
+        client.onDisconnect = () => {
+            console.log('Client disconnected successfully');
+        }
+
+        client.onStompError = (frame) => {
+            console.error("Broker error:", frame.headers["message"], frame.body);
+        };
+
+        client.activate();
+        clientRef.current = client;
+
+
+        return () => {
+            client.deactivate();
+        }
+
+
+    },[])
+
+    const sendMessage = (dest, body) => {
+
+       if (clientRef.current && connected) {
+
+            clientRef.current.publish({
+                destination: dest,
+                body: JSON.stringify(body),
+            })
+
+       }
+    }
+
+    return (
+        <StompContext.Provider value={{ connected, sendMessage, client: clientRef.current}}>
+            {children}
+        </StompContext.Provider>
+    )
+
+};
+
+export const useStomp = () => useContext(StompContext);
