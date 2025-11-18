@@ -1,14 +1,15 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext";
+import { useEffect, useState } from "react";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
+
+
 export default function HomePageComp(){
+    
+    let userInfo = useAuth();
 
-    const userInfo = useAuth();
-
-    console.log(userInfo);
-    console.log(userInfo.user);
     return ( 
     <>
 

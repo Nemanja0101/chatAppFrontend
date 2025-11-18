@@ -1,12 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { RegisterWindow } from './RegisterPage.jsx'
+import { RegisterWindow } from './pages/RegisterPage.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import HomePageComp from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import { LoginWindow } from './LoginPage.jsx'
+import { LoginWindow } from './pages/LoginPage.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import ChatPanel from './pages/ChatPanel.jsx'
+import ProtectedRoute from './routes/ProtectedRoute.jsx'
 
 const router = createBrowserRouter([
   {
@@ -22,6 +24,14 @@ const router = createBrowserRouter([
     path: '/login',
     element: <LoginWindow />
   },
+  {
+    path: "/chatPanel",
+    element: (
+         <ProtectedRoute>
+            <ChatPanel/>
+         </ProtectedRoute>
+    )
+  }
 
 ]);
 
