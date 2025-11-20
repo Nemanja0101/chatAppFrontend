@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme {
+
+    /* COLORS */
+
+    /* background */
+    --color-bgPrimary: #19183B;
+    --color-bgVia: #232152;
+    --color-bgTo: #232254;
+    
+    /* text */
+    --color-textPrimary: #ebebeb
+
+}
+
+:root{
+    color: var(--color-textPrimary);
+}
