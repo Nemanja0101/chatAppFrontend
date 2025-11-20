@@ -76,7 +76,7 @@ function RightPanel(){
     }
 
     const handleKeyDown = (e) => {
-        
+
         if(e.key === 'Enter'){
             
             e.preventDefault();
@@ -134,10 +134,77 @@ function RightPanel(){
 
 
 function UserStripe(){
+
+    const [searchOpen, setSearchOpen] = useState(false);
+
     return (
-        <div className="ps-2 pe-6 flex flex-col align-middle justify-start">
-            B
+        <>
+            <div className="ps-2 pe-6 flex flex-col align-middle justify-start">
+                
+                <button className="outline-white outline-1 p-2 pt-1 text-2xl rounded-4xl text-center font-bold
+                                hover:bg-white hover:text-bgPrimary hover:cursor-pointer"
+                        onClick={()=> setSearchOpen(!searchOpen)}
+                                >
+                    +
+                </button>
+
+            </div>
+
+            {searchOpen && 
+
+                <FriendSearchWindow isToggled={searchOpen}
+                                    toggleWindow={setSearchOpen}/>
+
+            }
+
+        </> 
+    )
+}
+
+function FriendSearchWindow({isToggled,toggleWindow}){
+
+    const [friendName, setFriendName] = useState("");
+
+
+    function handleFriendNameChange(e){
+
+        setFriendName(e.target.value);
+
+    }
+
+
+    return(
+
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
+            <div className="bg-bgTo flex flex-col items-center justify-center p-4 gap-4 rounded-md">
+
+                   <h1 className="text-2xl">Add a friend</h1>
+                   <input 
+                        type="text" 
+                        placeholder="Search for a friend"
+                        className="
+                        w-[90%] h-13 pl-6 pr-24 
+                        bg-white/5 text-white placeholder-white/40
+                        border border-white/10 rounded-2xl
+                        outline-none
+                        focus:border-white/30 focus:bg-white/10
+                        transition-all duration-200 ease-in-out
+                        shadow-lg"
+                        onChange={handleFriendNameChange}
+
+                    />
+
+            <div>
+                ...
+            </div>
+                    
+            <button onClick={()=>toggleWindow(!isToggled)}>
+                Close
+            </button>
+            </div>
+
         </div>
+
     )
 
 
