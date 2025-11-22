@@ -4,9 +4,11 @@
     //some placeholder will probably be in place to get a better visual picture
     //of how the chat display should be like
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useStomp } from "../context/StompContext";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function ChatPanel(){
 
@@ -164,14 +166,63 @@ function UserStripe(){
 function FriendSearchWindow({isToggled,toggleWindow}){
 
     const [friendName, setFriendName] = useState("");
+    const [searchResults, setSearchResults] = useState([]);
 
+    //either go for a effect, which will trigger re-renders, or use the value directly
+    //which leads us to 2 sources of truth . . .
 
     function handleFriendNameChange(e){
-
+        
         setFriendName(e.target.value);
 
     }
 
+    useEffect(()=> {
+
+        if (friendName === null || friendName === "") {
+            setSearchResults([]);
+            return;
+        }
+
+        const timerId = setTimeout(()=>{
+            fetch(`${baseUrl}/api/v1/user/allUsers?partialUsername=${friendName}`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            )
+            .then(res=> {
+                
+                console.log("Raw data received: ");
+                console.log(res);
+
+                if(!res.ok){
+                    throw new Error('Network response was not ok');
+                }
+
+                return res.json();
+            })
+            .then(data =>{
+
+                console.log("The data that i received from the backend: ");
+                console.log(data);
+                
+                if (Array.isArray(data)) {
+                    setSearchResults(data);
+                }else {
+                    setSearchResults([]);
+                    console.error("The received data from the backend isn't an array");
+                }
+
+            })
+            .catch(()=> setSearchResults([]));
+        }, 500);
+        
+        return () => {
+            clearTimeout(timerId);
+        }
+
+    }, [friendName])
 
     return(
 
@@ -194,8 +245,16 @@ function FriendSearchWindow({isToggled,toggleWindow}){
 
                     />
 
-            <div>
-                ...
+            <div className="flex flex-col gap-1 items-center justify-center w-[90%]">
+                {searchResults.length === 0 && friendName ? (
+                    <p>No users found...</p>
+                ) :
+                (
+                    searchResults.map(user=> {
+                        return <div key={user.username} className="flex-1">{user.username}</div>
+                    })
+                )
+            }
             </div>
                     
             <button onClick={()=>toggleWindow(!isToggled)}>
