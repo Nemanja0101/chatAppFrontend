@@ -167,15 +167,31 @@ function FriendSearchWindow({isToggled,toggleWindow}){
 
     const [friendName, setFriendName] = useState("");
     const [searchResults, setSearchResults] = useState([]);
-
-    //either go for a effect, which will trigger re-renders, or use the value directly
-    //which leads us to 2 sources of truth . . .
+    const [pageAndSize, setPageAndSize] = useState([0,2]);
+    const [moreAvaliable, setMoreAvaliable] = useState(false);
 
     function handleFriendNameChange(e){
         
         setFriendName(e.target.value);
+        setPageAndSize([0, 2]);
+        setSearchResults([]);
 
     }
+
+    function loadMorePages(){
+
+        setPageAndSize(prev=> [prev[0]+1, prev[1]]);
+
+    }
+
+    //data form:
+//     content: (2) [{…}, {…}]
+//     first : true
+//     last : true
+//     pageNumber : 0
+//     pageSize : 10
+//     totalElements : 2
+//     totalPages : 1
 
     useEffect(()=> {
 
@@ -185,7 +201,7 @@ function FriendSearchWindow({isToggled,toggleWindow}){
         }
 
         const timerId = setTimeout(()=>{
-            fetch(`${baseUrl}/api/v1/user/allUsers?partialUsername=${friendName}`,
+            fetch(`${baseUrl}/api/v1/user/allUsersContaining?partialUsername=${friendName}&page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
                 {
                     method: "GET",
                     credentials: "include"
@@ -207,12 +223,17 @@ function FriendSearchWindow({isToggled,toggleWindow}){
                 console.log("The data that i received from the backend: ");
                 console.log(data);
                 
-                if (Array.isArray(data)) {
-                    setSearchResults(data);
+                if (Array.isArray(data.content)) {
+                    setSearchResults(prevResults => 
+                        pageAndSize[0] === 0
+                        ? data.content
+                        : [...prevResults, ...data.content]);
                 }else {
                     setSearchResults([]);
                     console.error("The received data from the backend isn't an array");
                 }
+
+                setMoreAvaliable(!data.last);
 
             })
             .catch(()=> setSearchResults([]));
@@ -222,12 +243,12 @@ function FriendSearchWindow({isToggled,toggleWindow}){
             clearTimeout(timerId);
         }
 
-    }, [friendName])
+    }, [friendName, pageAndSize])
 
     return(
 
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-            <div className="bg-bgTo flex flex-col items-center justify-center p-4 gap-4 rounded-md">
+            <div className="bg-bgTo flex flex-col items-center justify-center p-4 h-[50%] w-[50%] gap-4 rounded-md">
 
                    <h1 className="text-2xl">Add a friend</h1>
                    <input 
@@ -246,17 +267,22 @@ function FriendSearchWindow({isToggled,toggleWindow}){
                     />
 
             <div className="flex flex-col gap-1 items-center justify-center w-[90%]">
+
                 {searchResults.length === 0 && friendName ? (
-                    <p>No users found...</p>
-                ) :
-                (
-                    searchResults.map(user=> {
-                        return <div key={user.username} className="flex-1">{user.username}</div>
-                    })
-                )
-            }
+                        <p>Searching...</p>
+                    ) :
+                    (
+                        searchResults.map(user=> {
+                            return <div key={user.username} className="flex-1">{user.username}</div>
+                        })
+                    )
+                }
             </div>
                     
+            {
+                moreAvaliable && <button onClick={loadMorePages}>Load more..</button>
+            }
+
             <button onClick={()=>toggleWindow(!isToggled)}>
                 Close
             </button>
