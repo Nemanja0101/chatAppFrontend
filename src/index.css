@@ -3,6 +3,7 @@
 @theme {
 
     /* COLORS */
+    --color-hoverLightBLue: #584bde;
 
     /* background */
     --color-bgPrimary: #19183B;
@@ -11,6 +12,7 @@
     
     /* text */
     --color-textPrimary: #ebebeb
+
 
 }
 

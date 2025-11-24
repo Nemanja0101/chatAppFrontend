@@ -184,6 +184,36 @@ function FriendSearchWindow({isToggled,toggleWindow}){
 
     }
 
+    function addFriend(friendName){
+
+        fetch(`${baseUrl}/api/v1/friends/addFriend`, 
+            {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({friendName: friendName})
+            }
+        )
+        .then(res=> {
+             console.log("Raw data received: ");
+                console.log(res);
+
+                if(!res.ok){
+                    throw new Error('Network response was not ok');
+                }
+
+                return res.json();
+        })
+        .then(data=>{
+             console.log("FRIEND REQUEST DATA: ");
+             console.log(data);
+        });
+
+
+    }
+
     //data form:
 //     content: (2) [{…}, {…}]
 //     first : true
@@ -273,7 +303,11 @@ function FriendSearchWindow({isToggled,toggleWindow}){
                     ) :
                     (
                         searchResults.map(user=> {
-                            return <div key={user.username} className="flex-1">{user.username}</div>
+                            return  (<div key={user.username} className="flex-1 w-[95%] flex justify-between align-middle group hover:bg-hoverLightBLue">
+                                        <p className="text-2xl">{user.username}</p>
+                                        <button className="font-bold text-3xl hover:cursor-pointer text-center"
+                                                onClick={()=>addFriend(user.username)}>+</button>
+                                    </div>)
                         })
                     )
                 }
