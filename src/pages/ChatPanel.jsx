@@ -4,7 +4,7 @@
     //some placeholder will probably be in place to get a better visual picture
     //of how the chat display should be like
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useStomp } from "../context/StompContext";
 
@@ -138,16 +138,24 @@ function RightPanel(){
 function UserStripe(){
 
     const [searchOpen, setSearchOpen] = useState(false);
+    const [friendRequestTabOpen, setFriendRequestTabOpen] = useState(false);
 
     return (
         <>
-            <div className="ps-2 pe-6 flex flex-col align-middle justify-start">
+            <div className="ps-2 pe-6 flex flex-col gap-3 align-middle justify-start">
                 
                 <button className="outline-white outline-1 p-2 pt-1 text-2xl rounded-4xl text-center font-bold
                                 hover:bg-white hover:text-bgPrimary hover:cursor-pointer"
                         onClick={()=> setSearchOpen(!searchOpen)}
                                 >
                     +
+                </button>
+
+                <button className="outline-white outline-1 p-2 pt-1 text-sm text-wrap rounded-4xl text-center font-bold
+                                hover:bg-white hover:text-bgPrimary hover:cursor-pointer"
+                        onClick={()=> setFriendRequestTabOpen(!friendRequestTabOpen)}
+                                >
+                    Friend <br /> requests
                 </button>
 
             </div>
@@ -157,6 +165,11 @@ function UserStripe(){
                 <FriendSearchWindow isToggled={searchOpen}
                                     toggleWindow={setSearchOpen}/>
 
+            }
+            {
+                friendRequestTabOpen &&
+                <FriendRequestsWindow isToggled={friendRequestTabOpen}
+                                      toggleWindow= {setFriendRequestTabOpen}/>
             }
 
         </> 
@@ -325,6 +338,142 @@ function FriendSearchWindow({isToggled,toggleWindow}){
         </div>
 
     )
+
+
+}
+
+function FriendRequestsWindow({isToggled, toggleWindow}){
+
+    const [pageAndSize, setPageAndSize] = useState([0,2]);
+    const [receivedRequests, setReceivedRequests] = useState([]);
+
+    const firstBtnRef = useRef(null);
+
+    useEffect(() => {
+        firstBtnRef.current?.focus(); 
+    }, []);
+
+
+    function acceptReq(otherUser){
+
+         fetch(`${baseUrl}/api/v1/friends/acceptReq}`,
+            {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({otherUser: otherUser})
+            }
+         )
+
+
+    }
+
+    function getReceivedRequests(){
+
+         fetch(`${baseUrl}/api/v1/friends/friendReqReceived?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
+                {
+                    method: "GET",
+                    credentials: "include"  
+                }
+        )
+        .then(res=> {
+            console.log("Raw data received: ", res);
+            if(!res.ok){
+                throw new Error('Network response error')
+            }
+
+            return res.json();
+        })
+        .then(data => {
+            
+            console.log("Freinds that you have waiting:")
+            console.log(data);
+            if(Array.isArray(data.content)){
+
+                setReceivedRequests(prev=> 
+                    pageAndSize[0] === 0
+                    ? data.content
+                    : [...prev, ...data.content]
+                )
+
+            }else{
+                setReceivedRequests([]);
+                console.error("Wrong data format received from the server");
+            }
+
+        })
+        .catch(()=> setReceivedRequests([]));
+
+    }
+
+    return(
+
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
+            <div className="bg-bgTo flex flex-col items-center justify-center p-4 h-[50%] md:h-[70%] sm:h-[85%] sm:p-7 w-[50%] gap-4 rounded-md">
+
+                <div className="flex gap-2 w-[90%] justify-center px-20">
+                    <button className="outline-white outline-1 p-2 pt-1 text-xl rounded-4xl text-center font-bold
+                                hover:bg-white hover:text-bgPrimary hover:cursor-pointer flex-1
+                                focus:outline-2 focus:outline-black focus:bg-white focus:text-bgPrimary"
+                                onFocus={getReceivedRequests}
+                                ref={firstBtnRef}>
+                            Received requests
+                    </button>
+                    <button className="outline-white outline-1 p-2 pt-1 text-xl rounded-4xl text-center font-bold
+                                hover:bg-white hover:text-bgPrimary hover:cursor-pointer flex-1
+                                focus:outline-2 focus:outline-black focus:bg-white focus:text-bgPrimary">
+                            Sent requests
+                    </button>
+                </div>
+
+                <div className="w-[80%] h-[70%] outline-white outline-1 overflow-scroll rounded-md p-3">
+
+                    {
+                        receivedRequests.length === 0 ? 
+                        <p>You have no friend requests</p>
+                        :
+                        (
+                            receivedRequests.map(req=> {
+                            return  (<div key={req.requestSender} className="flex-1 flex justify-between align-middle group hover:bg-hoverLightBLue p-2">
+                                        <p className="text-2xl">{req.requestSender}</p>
+
+                                        <div className="flex gap-5">
+                                            <button 
+                                                className="font-bold text-md 
+                                                    hover:cursor-pointer text-center outline-1 outline-white rounded-md py-1 px-3 hover:bg-green-800"
+                                                onClick={()=>acceptReq(req.requestSender)}>
+                                                    Accept
+                                            </button>
+                                            <button 
+                                                className="font-bold text-md
+                                                hover:cursor-pointer text-center outline-1 outline-white rounded-md py-1 px-3 hover:bg-red-800"
+                                                onClick={rejectReq}>
+                                                    Reject
+                                            </button>
+                                        </div>
+                                    </div>)
+                        })
+                        )
+
+                    }
+
+                </div>
+          
+
+            <button onClick={()=>toggleWindow(!isToggled)}
+                className="outline-white outline-1 p-2 pt-1 text-xl rounded-xl text-center font-bold
+                                hover:bg-white hover:text-bgPrimary hover:cursor-pointer">
+                Close
+            </button>
+            </div>
+
+        </div>
+
+    )
+
+
 
 
 }
