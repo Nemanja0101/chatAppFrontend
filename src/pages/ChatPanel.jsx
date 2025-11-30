@@ -14,11 +14,15 @@ export default function ChatPanel(){
 
     const { connected, sendMessage } = useStomp();
 
+    const { user } = useAuth();
+
     return (
-        <div className="h-screen w-screen flex p-4 bg-gradient-to-br from-bgPrimary from-45% via-bgVia via-80% to-bgTo to-90%">
+        <div className="relative h-screen w-screen flex p-4 bg-gradient-to-br from-bgPrimary from-45% via-bgVia via-80% to-bgTo to-90%">
             <UserStripe />
             <LeftPanel />
             <RightPanel />
+
+            <p className="absolute bottom-3 left-3 text-xl">{user?.username}</p>
         </div>
     )
 
@@ -356,23 +360,79 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
 
     function acceptReq(otherUser){
 
-         fetch(`${baseUrl}/api/v1/friends/acceptReq}`,
+         fetch(`${baseUrl}/api/v1/friends/handleFriendReq`,
             {
                 method: "PATCH",
                 credentials: "include",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({otherUser: otherUser})
+                body: JSON.stringify(
+                    {
+                        otherUser: otherUser,
+                        status: "ACCEPTED"
+                    }
+                )
             }
          )
+         .then(res => {
+            if(!res.ok){
+                throw new Error('Network response error')
+            }
 
+            return res.json();
+         })
+         .then(data =>{
+            
+            alert(data.message);
+
+         })
+         .finally(()=> {
+
+            getReceivedRequests();            
+
+         }) 
+         .catch((err)=> console.error(err));
+
+
+    }
+
+    function rejectReq(otherUser){
+        
+         fetch(`${baseUrl}/api/v1/friends/handleFriendReq`,
+            {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(
+                    {
+                        otherUser: otherUser,
+                        status: "REJECTED"
+                    }
+                )
+            }
+         )
+         .then(res => {
+            if(!res.ok){
+                throw new Error('Network response error')
+            }
+
+            return res.json();
+         })
+         .then(data =>{
+            
+            getReceivedRequests();            
+
+         })
+         .catch((err)=> console.error(err));
 
     }
 
     function getReceivedRequests(){
 
-         fetch(`${baseUrl}/api/v1/friends/friendReqReceived?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
+        fetch(`${baseUrl}/api/v1/friends/friendReqReceived?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
                 {
                     method: "GET",
                     credentials: "include"  
@@ -449,7 +509,7 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
                                             <button 
                                                 className="font-bold text-md
                                                 hover:cursor-pointer text-center outline-1 outline-white rounded-md py-1 px-3 hover:bg-red-800"
-                                                onClick={rejectReq}>
+                                                onClick={()=>rejectReq(req.requestSender)}>
                                                     Reject
                                             </button>
                                         </div>
