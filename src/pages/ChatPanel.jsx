@@ -350,6 +350,8 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
 
     const [pageAndSize, setPageAndSize] = useState([0,2]);
     const [receivedRequests, setReceivedRequests] = useState([]);
+    const [sentRequests, setSentRequests] = useState([]);
+    const [activeTab, setActiveTab] = useState("RECEIVED");
 
     const firstBtnRef = useRef(null);
 
@@ -430,12 +432,45 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
 
     }
 
+    function cancelReq(otherUser){
+        
+         fetch(`${baseUrl}/api/v1/friends/handleFriendReq`,
+            {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(
+                    {
+                        otherUser: otherUser,
+                        status: "CANCELLED"
+                    }
+                )
+            }
+         )
+         .then(res => {
+            if(!res.ok){
+                throw new Error('Network response error')
+            }
+
+            return res.json();
+         })
+         .then(data =>{
+            
+            getReceivedRequests();            
+
+         })
+         .catch((err)=> console.error(err));
+
+    }
+
     function getReceivedRequests(){
 
-        fetch(`${baseUrl}/api/v1/friends/friendReqReceived?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
+        fetch(`${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`,
                 {
                     method: "GET",
-                    credentials: "include"  
+                    credentials: "include"
                 }
         )
         .then(res=> {
@@ -468,6 +503,47 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
 
     }
 
+    function getSentRequests(){
+
+
+         fetch(`${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=SENT`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+        )
+        .then(res=> {
+            console.log("Raw data received: ", res);
+            if(!res.ok){
+                throw new Error('Network response error')
+            }
+
+            return res.json();
+        })
+        .then(data => {
+            
+            console.log("Requests you've sent:")
+            console.log(data);
+            if(Array.isArray(data.content)){
+
+                setSentRequests(prev=> 
+                    pageAndSize[0] === 0
+                    ? data.content
+                    : [...prev, ...data.content]
+                )
+            
+            
+
+            }else{
+                setSentRequests([]);
+                console.error("Wrong data format received from the server");
+            }
+
+        })
+        .catch(()=> setSentRequests([]));
+
+    }
+
     return(
 
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
@@ -478,48 +554,54 @@ function FriendRequestsWindow({isToggled, toggleWindow}){
                                 hover:bg-white hover:text-bgPrimary hover:cursor-pointer flex-1
                                 focus:outline-2 focus:outline-black focus:bg-white focus:text-bgPrimary"
                                 onFocus={getReceivedRequests}
+                                 onClick={() =>{
+                                    setActiveTab("RECEIVED"); 
+                                    getSentRequests();
+                                    }
+                                }
                                 ref={firstBtnRef}>
                             Received requests
                     </button>
                     <button className="outline-white outline-1 p-2 pt-1 text-xl rounded-4xl text-center font-bold
                                 hover:bg-white hover:text-bgPrimary hover:cursor-pointer flex-1
-                                focus:outline-2 focus:outline-black focus:bg-white focus:text-bgPrimary">
+                                focus:outline-2 focus:outline-black focus:bg-white focus:text-bgPrimary"
+                                onClick={() =>{
+                                    setActiveTab("SENT"); 
+                                    getSentRequests();
+                                    }
+                                }>
                             Sent requests
                     </button>
                 </div>
 
                 <div className="w-[80%] h-[70%] outline-white outline-1 overflow-scroll rounded-md p-3">
-
-                    {
-                        receivedRequests.length === 0 ? 
-                        <p>You have no friend requests</p>
-                        :
-                        (
-                            receivedRequests.map(req=> {
-                            return  (<div key={req.requestSender} className="flex-1 flex justify-between align-middle group hover:bg-hoverLightBLue p-2">
-                                        <p className="text-2xl">{req.requestSender}</p>
-
-                                        <div className="flex gap-5">
-                                            <button 
-                                                className="font-bold text-md 
-                                                    hover:cursor-pointer text-center outline-1 outline-white rounded-md py-1 px-3 hover:bg-green-800"
-                                                onClick={()=>acceptReq(req.requestSender)}>
-                                                    Accept
-                                            </button>
-                                            <button 
-                                                className="font-bold text-md
-                                                hover:cursor-pointer text-center outline-1 outline-white rounded-md py-1 px-3 hover:bg-red-800"
-                                                onClick={()=>rejectReq(req.requestSender)}>
-                                                    Reject
-                                            </button>
-                                        </div>
-                                    </div>)
-                        })
+                    {activeTab === "RECEIVED" ? (
+                        receivedRequests.length === 0 ? (
+                            <p>You have no friend requests</p>
+                        ) : (
+                            receivedRequests.map(req => (
+                                <div key={req.requestSender} className="flex justify-between p-2 hover:bg-hoverLightBLue">
+                                    <p className="text-2xl">{req.requestSender}</p>
+                                    <div className="flex gap-5">
+                                        <button onClick={() => acceptReq(req.requestSender)}>Accept</button>
+                                        <button onClick={() => rejectReq(req.requestSender)}>Reject</button>
+                                    </div>
+                                </div>
+                            ))
                         )
-
-                    }
-
-                </div>
+                    ) : (
+                        sentRequests.length === 0 ? (
+                            <p>You have not sent any friend requests</p>
+                        ) : (
+                            sentRequests.map(req => (
+                                <div key={req.requestReceiver} className="flex justify-between p-2 hover:bg-hoverLightBLue">
+                                    <p className="text-2xl">{req.requestReceiver}</p>
+                                    <button onClick={()=> cancelReq(req.requestReceiver)}>Cancel</button>
+                                </div>
+                            ))
+                        )
+                    )}
+            </div>
           
 
             <button onClick={()=>toggleWindow(!isToggled)}
