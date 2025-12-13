@@ -68,12 +68,14 @@ function RightPanel(){
 
     const [message, setMessage] = useState("");
 
-    const handleSend = () => {
+    const handleSend = () => {  
 
+        //HARDCODED FOR TESTING::
         if(connected){
                 message.trim() != "" &&
                     sendMessage("/app/chat", {
-                        from: user.username, 
+                        from: user.username,
+                        to: "User One",
                         text: message,
                     })
         } else {

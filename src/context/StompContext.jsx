@@ -18,7 +18,7 @@ export const StompProvider = ({ children }) => {
         //establish a connection
 
         const client = new Client({
-            webSocketFactory : ()=> new SockJS(`${baseUrl}/chatconn`),
+            webSocketFactory : ()=> new SockJS(`${baseUrl}/chatServer`),
             connectionTimeout : 5000,
             debug : (message) => console.log("Custom debug message received: ", message)
 
@@ -35,7 +35,15 @@ export const StompProvider = ({ children }) => {
             client.subscribe("/topic/messages", (msg)=>{
                 console.log("Message received:", JSON.parse(msg.body));
             })
+
+            client.subscribe("/user/queue/private", msg=> {
+                console.log("Private message received: " + msg.body);
+                console.log("after parsing: " + JSON.parse(msg.body));
+            })
         }
+
+        client.heartbeatOutgoing = 20000;
+        client.heartbeatIncoming = 10000;
 
         client.onDisconnect = () => {
             console.log('Client disconnected successfully');
