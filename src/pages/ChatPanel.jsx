@@ -14,10 +14,35 @@ export default function ChatPanel(){
 
     const { connected, sendMessage } = useStomp();
 
+    const [friends, setFriends] = useState([]);
+
+    useEffect(()=>{
+
+         fetch(`${baseUrl}/api/v1/friends/myFriends`,
+            {
+                method: "GET",
+                credentials: "include"
+            }
+         )
+         .then(res=> res.json())
+         .then(data=> {
+            if(Array.isArray(data.content)){
+                setFriends(prev => {
+                   [...prev, ...data.content]
+                })
+            }   
+            console.log("friends: ");
+            console.log(data[0]);
+         })
+
+    }, []);
+
+
     const { user } = useAuth();
 
     return (
-        <div className="relative h-screen w-screen flex p-4 bg-gradient-to-br from-bgPrimary from-45% via-bgVia via-80% to-bgTo to-90%">
+        <div className="relative h-screen w-screen flex p-4 bg-bgPrimary">
+
             <UserStripe />
             <LeftPanel />
             <RightPanel />
@@ -29,6 +54,8 @@ export default function ChatPanel(){
 }
 
 function LeftPanel() {
+
+    // implement fetching of friends from the database
 
     return (
 
@@ -47,7 +74,7 @@ function AvatarBox(){
 
     return (
 
-        <div className="avatarBox flex gap-4">
+        <div className="avatarBox flex gap-4 bg-bgStandout rounded-md py-2 px-4">
             <div className="avatarPhoto flex items-center justify-center flex-1">
                 <img src="" alt="Photo" className="bg-black rounded-[50%] size-12"/>
             </div>
@@ -201,35 +228,35 @@ function UserStripe(){
 function FriendListWindow({isToggled, toggleWindow}){
 
     const [friendsList, setFriendsList] = useState([]);
-    const [pageAndSize, setPageAndSize] = useState([0,2]);
+    // const [pageAndSize, setPageAndSize] = useState([0,2]);
 
 
-    useEffect(()=>{
+    // useEffect(()=>{
 
-         fetch(`${baseUrl}/api/v1/friends/myFriends?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
-            {
-                method: "GET",
-                credentials: "include"
-            }
-         )
-         .then(res=> res.json())
-         .then(data=> {
-            if(Array.isArray(data.content)){
-                setFriendsList(prev => {
-                    return pageAndSize[0] === 0 
-                    ? data.content
-                    : [...prev, ...data.content]
+    //      fetch(`${baseUrl}/api/v1/friends/myFriends?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
+    //         {
+    //             method: "GET",
+    //             credentials: "include"
+    //         }
+    //      )
+    //      .then(res=> res.json())
+    //      .then(data=> {
+    //         if(Array.isArray(data.content)){
+    //             setFriendsList(prev => {
+    //                 return pageAndSize[0] === 0 
+    //                 ? data.content
+    //                 : [...prev, ...data.content]
 
-                })
-            }   
+    //             })
+    //         }   
 
-         })
-
-
-    }, [pageAndSize]);
+    //      })
 
 
-    console.log("Friends list b4 render: ", friendsList)
+    // }, [pageAndSize]);
+
+
+    // console.log("Friends list b4 render: ", friendsList)
   return(
 
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
@@ -237,7 +264,7 @@ function FriendListWindow({isToggled, toggleWindow}){
 
                    <h1 className="text-2xl">Friends list</h1>
                     
-
+{/* 
                    <ul>
                     {   
                         friendsList?.length == 0 ? 
@@ -248,7 +275,7 @@ function FriendListWindow({isToggled, toggleWindow}){
                             </li>
                         })
                     }
-                   </ul>
+                   </ul> */}
             
             <div className="flex flex-col gap-1 items-center justify-center w-[90%]">
 

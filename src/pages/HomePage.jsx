@@ -21,20 +21,9 @@ export default function HomePageComp(){
     }, [user,navigate])
 
     return ( 
-    <>
-        <Header/>
-        {user ? ( 
-                <p> Hello user! </p>
-            ) : user === undefined ? (
-                <p>Loading...</p>
-            ) : (
-                <div className="flex flex-row gap-5 mt-3 p-2">
-                    <Link to="/register" className="bg-sky-950 text-[#dbc5b7] rounded-sm pt-2 pl-4 pr-4 pb-2 text-2xl font-bold
-                    transition delay-150 duration-250 ease-in-out hover:-translate-y-1 hover:scale-105">A link to register page</Link>
-                    <Link to="/login" className="bg-sky-950 text-[#dbc5b7] rounded-sm pt-2 pl-4 pr-4 pb-2 text-2xl font-bold
-                    transition delay-100 duration-150 ease-in hover:-translate-y-1 hover:scale-105">A link to login page</Link>
-                </div>
-            )}
+        <>
+            <Header/>
+            <MainPage/>
         </>
     );
 }
@@ -46,13 +35,25 @@ function Header() {
 
 
     return (
-        <div className="w-screen p-5 bg-sky-950 relative top-0 left-0 text-[#dbc5b7] flex justify-around items-center">
+        <div className="w-screen p-5 bg-bgStandout relative top-0 left-0 text-white flex justify-center items-center">
             <div></div>
             <p className="flex justify-center align-middle text-4xl font-bold">Home Page</p>
-            <div className="text-2xl font flex justify-center items-center">
-                {username || "Loading..."}
-            </div>
         </div>
     )
 
+}
+
+function MainPage(){
+
+    return (
+        <div className="pt-5 bg-bgPrimary h-screen">
+            <div className="flex gap-5 p-2 items-center justify-start flex-col">
+                <h1 className="text-6xl px-3 mb-6">Welcome to the /chat app/</h1>
+                <Link to="/login" className="bg-bgStandout text-textPrimary rounded-sm py-4 px-12 text-4xl font-bold
+                        transition delay-150 duration-250 ease-in-out hover:-translate-y-1 hover:scale-105">Login</Link>
+                <Link to="/register" className="bg-bgStandout text-textPrimary rounded-sm py-3 px-10 text-3xl font-bold
+                        transition delay-150 duration-250 ease-in-out hover:-translate-y-1 hover:scale-105">Signup</Link>
+            </div>
+        </div>
+    )
 }

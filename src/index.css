@@ -6,12 +6,18 @@
     --color-hoverLightBLue: #584bde;
 
     /* background */
-    --color-bgPrimary: #19183B;
+    --color-bgPrimary: #111129;
+    --color-bgStandout: #1b1b42;
+
+    /* text */
+    --color-textPrimary: #eeedf0;
+
+    /* not in use */
     --color-bgVia: #232152;
     --color-bgTo: #232254;
     
     /* text */
-    --color-textPrimary: #ebebeb
+    /* --color-textPrimary: #ebebeb */
 
 
 }
