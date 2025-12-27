@@ -1,0 +1,7 @@
+@layer components {
+  .link-btn {
+    @apply bg-whitesmoke text-textPrimary rounded-sm font-bold
+           transition delay-150 duration-250 ease-in-out
+           hover:-translate-y-1 hover:scale-105 py-4 px-12 text-4xl;
+  }
+}

@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
 @theme {
+  /* COLORS */
+  --color-hoverLightBLue: #584bde;
 
-    /* COLORS */
-    --color-hoverLightBLue: #584bde;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
 
-    /* background */
-    --color-bgPrimary: #111129;
-    --color-bgStandout: #1b1b42;
+  /* background */
+  --color-bgPrimary: #111129;
+  --color-bgStandout: #1b1b42;
 
-    /* text */
-    --color-textPrimary: #eeedf0;
+  /* text */
+  /* --color-textPrimary: #eeedf0; */
+  --color-textPrimary: #345091;
 
-    /* not in use */
-    --color-bgVia: #232152;
-    --color-bgTo: #232254;
-    
-    /* text */
-    /* --color-textPrimary: #ebebeb */
+  /* not in use */
+  --color-bgVia: #232152;
+  --color-bgTo: #232254;
 
-
+  /* text */
+  /* --color-textPrimary: #ebebeb */
 }
 
-:root{
-    color: var(--color-textPrimary);
+:root {
+  color: var(--color-textPrimary);
+}
+
+.roboto-normal {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
 }
