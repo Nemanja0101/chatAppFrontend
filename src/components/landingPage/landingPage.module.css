@@ -1,0 +1,70 @@
+.pageHeader {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  width: 100vw;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 3px;
+}
+
+.headerText {
+  font-weight: bold;
+  font-size: 2.4rem;
+}
+
+.mainContentWrap {
+  display: flex;
+  padding: 5rem;
+  color: var(--text-primary);
+  background-color: (--bg-primary);
+}
+
+.mainContentWrap > * {
+  flex: 1;
+}
+
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: 5rem;
+}
+
+.subHeading {
+  font-size: 1.7rem;
+  color: rgb(46, 51, 66);
+}
+
+.buttonNavWrap {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.navBtn {
+  text-decoration: none;
+  color: inherit;
+  padding: 1.5rem 4.2rem;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 3px 3px 10px rgba(5, 9, 48, 0.5), 6px 6px 14px rgba(5, 9, 48, 0.4),
+    8px 8px rgba(5, 9, 50, 0.3);
+  transition: 0.2s ease-out;
+}
+
+.navBtn:hover {
+  cursor: pointer;
+  transform: translate(10px, 5px) scale(1.1);
+  box-shadow: -3px -3px 10px rgba(5, 9, 48, 0.5),
+    -6px -6px 14px rgba(5, 9, 48, 0.4), -8px -8px rgba(5, 9, 50, 0.3);
+  color: var(--bg-primary);
+  background-color: var(--text-primary);
+}
