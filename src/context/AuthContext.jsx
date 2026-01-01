@@ -1,29 +1,74 @@
 import { createContext, useEffect, useState, useContext } from "react";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 const baseUrl = import.meta.env.VITE_APP_URL;
 
+// object for email is left here for the sole purpose of it being used in the control, user panel later.
 
-export const AuthProvider = ({children}) => {
+export const AuthProvider = ({ children }) => {
+  // {username, email object}
+  const [user, setUser] = useState({ username: "" });
 
-    const [user, setUser] = useState(null);
+  async function login(email, password) {
+    try {
+      const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          password: password,
+        }),
+        credentials: "include",
+      });
 
-    useEffect(()=>{
-        fetch(`${baseUrl}/api/v1/user/me`,{method: "GET",credentials: "include"})
-                .then(res => res.json())
-                .then(data=> setUser(data))
-                .catch(()=> setUser(null));
-    }, []);
+      if (!response.ok) {
+        // either results in the parsing of the error body, or the default error message
+        // if i parse an invalid body it would result in json throwing, this contains it
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Error: ${response.status}`);
+      }
 
+      const data = await response.json();
 
-    return(
-        <AuthContext.Provider value={{user,setUser}}>
-            {children}
-        </AuthContext.Provider>
-    )
+      setUser((prev) => {
+        return { ...prev, username: data.username };
+      });
 
-}
+      return response.success;
+    } catch (error) {
+      //re-throw for ui
+      throw error;
+    }
+  }
 
+  async function getUsername() {
+    try {
+      const response = await fetch(`${baseUrl}/api/v1/user/me`, {
+        method: "GET",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Error: ${response.status}");
+      }
+
+      //this ignores email for now
+      const data = await response.json();
+      setUser((prev) => {
+        return { ...prev, username: data.username };
+      });
+    } catch (error) {
+      //re-throw for ui
+      throw error;
+    }
+  }
+
+  return (
+    <AuthContext value={{ user, getUsername, login }}>{children}</AuthContext>
+  );
+};
 
 //not necessary
 export const useAuth = () => useContext(AuthContext);

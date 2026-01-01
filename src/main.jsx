@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./css/index.module.css";
+import "./css/index.css";
 import { RegisterWindow } from "./components/RegisterPage.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LandingPageContent from "./components/landingPage/LandingPage.jsx";

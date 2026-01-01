@@ -1,79 +1,78 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import style from "./loginPage.module.css";
-import globalStyle from "../../css/index.module.css";
-import { Mail } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
+let errorsMap = new Map();
+errorsMap.set("email", false);
+errorsMap.set("password", false);
+
 export function LoginWindow() {
+  const { login } = useAuth();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
 
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const intervalRef = useRef(0);
+
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
+    setErrorMessage("");
     e.preventDefault();
-    console.log("Form data logged: ", formData);
 
-    let responseInfo = await login();
+    let responseInfo;
+    try {
+      responseInfo = await login(formData.email, formData.password);
+    } catch (error) {
+      setErrorMessage(error.message);
+    }
 
-    if (responseInfo.success) {
+    if (responseInfo?.success) {
       navigate("/");
     }
   }
 
-  async function login() {
-    console.log("I AM HITTING: ", `${baseUrl}/api/v1/auth/login`);
-
-    const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: formData.email,
-        password: formData.password,
-      }),
-      credentials: "include",
-    });
-
-    const data = await response.json();
-    return data;
-  }
-
   function updateUserData(e) {
     const { name, value } = e.target;
+
+    clearInterval(intervalRef.current);
+    intervalRef.current = 0;
 
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
   }
+
   return (
     <div className={style.background}>
-      <main className={style.mainWrap}>
-        <figure className={style.leftPanel}>
-          <Mail className={style.mail} />
-          <figcaption className={globalStyle.srOnly}>Message logo</figcaption>
-        </figure>
-        <form className={style.rightPanel} onSubmit={handleSubmit}>
-          <h1 className={style.heading}>Login</h1>
+      <form className={style.formWrap} onSubmit={handleSubmit}>
+        <h1 className={style.heading}>Login</h1>
 
+        <section aria-label="email input" className={style.inputPanel}>
+          {" "}
           <label className={style.subheading} htmlFor="emailInput">
             Email
           </label>
           <input
-            type="text"
+            type="email"
             onChange={updateUserData}
             id="emailInput"
             name="email"
             value={formData.email}
-            placeholder="Email"
-            className=""
+            required
           />
+        </section>
+
+        <section aria-label="password input" className={style.inputPanel}>
+          {" "}
           <label className={style.subheading} htmlFor="passwordInput">
             Password
           </label>
@@ -83,15 +82,21 @@ export function LoginWindow() {
             value={formData.password}
             id="passwordInput"
             name="password"
-            placeholder="Password"
-            className=""
+            required
+            minLength={8}
           />
+        </section>
 
-          <button className={style.loginBtn} type="submit">
-            Login
-          </button>
-        </form>
-      </main>
+        <button className={style.loginBtn} type="submit">
+          Login
+        </button>
+
+        {errorMessage === "" ? "" : <ErrorBox text={errorMessage} />}
+      </form>
     </div>
   );
 }
+
+const ErrorBox = ({ text }) => {
+  return <section className={style.errorBox}>{text}</section>;
+};

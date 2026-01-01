@@ -8,80 +8,74 @@ const baseUrl = import.meta.env.VITE_APP_URL;
 const StompContext = createContext();
 
 export const StompProvider = ({ children }) => {
+  const clientRef = useRef(null);
+  const [connected, setConnected] = useState(false);
 
-    const clientRef = useRef(null);
-    const [connected, setConnected] = useState(false);
+  useEffect(() => {
+    //establish a connection
 
+    const client = new Client({
+      webSocketFactory: () => new SockJS(`${baseUrl}/chatServer`),
+      connectionTimeout: 5000,
+      // debug : (message) => console.log("Custom debug message received: ", message)
+    });
 
-    useEffect(()=>{
+    //frame here refers to the CONNECT frame received from the stomp
+    //message broker on the server side
+    client.onConnect = (frame) => {
+      console.log(
+        "Connected to borker, session ID: ",
+        frame.headers["session"]
+      );
 
-        //establish a connection
+      setConnected(true);
 
-        const client = new Client({
-            webSocketFactory : ()=> new SockJS(`${baseUrl}/chatServer`),
-            connectionTimeout : 5000,
-            debug : (message) => console.log("Custom debug message received: ", message)
+      //Maybe subscribe immediately
+      client.subscribe("/topic/messages", (msg) => {
+        // console.log("Message received:", JSON.parse(msg.body));
+      });
 
-        })
+      client.subscribe("/user/queue/private", (msg) => {
+        // console.log("Private message received: " + msg.body);
+        // console.log("after parsing: " + JSON.parse(msg.body));
+      });
+    };
 
-        //frame here refers to the CONNECT frame received from the stomp
-        //message broker on the server side
-        client.onConnect = (frame) => {
-            console.log("Connected to borker, session ID: ", frame.headers['session']);
+    client.heartbeatOutgoing = 20000;
+    client.heartbeatIncoming = 10000;
 
-            setConnected(true);
+    client.onDisconnect = () => {
+      console.log("Client disconnected successfully");
+    };
 
-            //Maybe subscribe immediately
-            client.subscribe("/topic/messages", (msg)=>{
-                console.log("Message received:", JSON.parse(msg.body));
-            })
+    client.onStompError = (frame) => {
+      console.error("Broker error:", frame.headers["message"], frame.body);
+    };
 
-            client.subscribe("/user/queue/private", msg=> {
-                console.log("Private message received: " + msg.body);
-                console.log("after parsing: " + JSON.parse(msg.body));
-            })
-        }
+    client.activate();
+    clientRef.current = client;
 
-        client.heartbeatOutgoing = 20000;
-        client.heartbeatIncoming = 10000;
+    return () => {
+      client.deactivate();
+    };
+  }, []);
 
-        client.onDisconnect = () => {
-            console.log('Client disconnected successfully');
-        }
-
-        client.onStompError = (frame) => {
-            console.error("Broker error:", frame.headers["message"], frame.body);
-        };
-
-        client.activate();
-        clientRef.current = client;
-
-
-        return () => {
-            client.deactivate();
-        }
-
-
-    },[])
-
-    const sendMessage = (dest, body) => {
-
-       if (clientRef.current && connected) {
-
-            clientRef.current.publish({
-                destination: dest,
-                body: JSON.stringify(body),
-            })
-
-       }
+  const sendMessage = (dest, body) => {
+    if (clientRef.current && connected) {
+      clientRef.current.publish({
+        destination: dest,
+        body: JSON.stringify(body),
+      });
     }
+  };
 
-    return (
-        <StompContext.Provider value={{ connected, sendMessage, client: clientRef.current}}>
-            {children}
-        </StompContext.Provider>
-    )
-
+  return (
+    <StompContext.Provider
+      value={{ connected, sendMessage, client: clientRef.current }}
+    >
+      {children}
+    </StompContext.Provider>
+  );
 };
 
 export const useStomp = () => useContext(StompContext);

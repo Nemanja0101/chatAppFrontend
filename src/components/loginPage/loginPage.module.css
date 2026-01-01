@@ -1,119 +1,110 @@
 .background {
   height: 100vh;
   width: auto;
-  /* background: linear-gradient(
-    to bottom,
-    var(--comp-color) 0%,
-    var(--gradient-quarter) 45%,
-    var(--gradient-middle) 70%,
-    var(--gradient-end) 100%
-  ); */
 }
 
-.mainWrap {
-  composes: defaultColors from "../../css/index.module.css";
-  width: 55%;
+.formWrap {
+  composes: defaultColors from "../../css/baseStyles.module.css";
+  width: 35%;
+  max-width: 600px;
   height: auto;
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  overflow: hidden;
+  translate: -50% -50%;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  padding: 4rem 3rem 4rem 3rem;
+
+  /* overflow: hidden; */
   box-shadow: var(--box-shadowPurple);
   border-radius: 10px;
-}
 
-.mainWrap > :nth-child(2) {
-  flex: 2;
-}
+  animation: enterFromBottomRight 0.7s ease-in-out forwards;
 
-.mainWrap > :nth-child(1) {
-  flex: 1;
-}
-
-.heading {
-  font-size: 4rem;
-  padding-bottom: 1.5rem;
-}
-
-.subheading {
-  font-size: 1.2rem;
-  color: rgb(83, 81, 81);
-}
-
-.leftPanel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6rem;
-}
-
-.rightPanel {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 7rem 1rem 7rem 0rem;
-}
-
-.rightPanel > * {
-  flex: 1;
-}
-
-input[type="text"],
-input[type="password"] {
-  border-radius: 8px;
-  outline: 2px solid var(--comp-color);
-  border: none;
-  box-shadow: var(--box-shadow);
-  background-color: var(--bg-primary);
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  width: 80%;
-  min-width: 0;
-  animation: enter 0.8s ease-in-out forwards;
-}
-
-input[type="text"] {
-  padding-bottom: 1rem;
-}
-
-.mail {
-  width: 10vw;
-  height: auto;
-  animation: entermail 0.8s ease-in-out forwards;
-  color: var(--comp-color);
-}
-
-@keyframes entermail {
-  0% {
-    transform: translateX(-150px) scale(0.2);
-    opacity: 0.8;
+  @media (width < 920px) {
+    width: 85%;
+    padding: 3rem 1.5rem;
   }
+}
 
-  80% {
-    transform: scale(1.1);
+@keyframes enterFromBottomRight {
+  from {
+    transform: translate(60px, 60px);
+    opacity: 0;
   }
-
-  100% {
-    transform: translateX(0) scale(1);
+  to {
+    transform: translate(0, 0);
     opacity: 1;
   }
 }
 
+.heading {
+  font-size: 4rem;
+  font-weight: bold;
+
+  animation: enter 0.8s ease-in-out forwards;
+}
+
+.subheading {
+  color: var(--subheading-color);
+  text-transform: uppercase;
+  font-weight: bold;
+  text-box-trim: trim-both;
+  animation: enter 0.8s ease-in-out forwards;
+}
+
+.inputPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  position: relative;
+  animation: enter 0.8s ease-in-out forwards;
+}
+
+.inputPanel > * {
+  flex: 1;
+}
+
+input {
+  padding-left: 0.6rem;
+  border-radius: 8px;
+
+  background: rgba(241, 239, 243, 0.852);
+  backdrop-filter: blur(5px);
+  outline: 2px solid rgba(0, 0, 0, 0.199);
+
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  width: 100%;
+  min-width: 0;
+  animation: enter 0.8s ease-in-out forwards;
+  overflow: visible;
+}
+
+input:user-invalid {
+  outline-color: var(--error-input);
+}
+
+input:focus:invalid {
+  outline-color: var(--comp-color);
+}
+
+input:focus:valid {
+  outline-color: var(--comp-color);
+}
+
 @keyframes enter {
   0% {
-    transform: translateY(50px);
+    transform: translateY(90px) scale(0.1);
     opacity: 0.8;
   }
 
   100% {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
@@ -125,11 +116,13 @@ input[type="text"] {
   outline: none;
   border: 0.5px solid var(--comp-color);
   font-weight: bold;
-  font-size: 1.3rem;
+  font-size: 2rem;
   box-shadow: var(--box-shadow);
   padding: 1rem 2rem;
   border-radius: 5px;
   transition: 0.2s ease-in;
+  animation: enter 0.8s ease-in-out forwards;
+  text-align: center;
 }
 
 .loginBtn:hover {
@@ -137,4 +130,18 @@ input[type="text"] {
   color: var(--comp-color);
   cursor: pointer;
   transform: scale(1.1);
+}
+
+.errorBox {
+  background-color: var(--error-input);
+  color: var(--bg-primary);
+  line-height: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+
+  width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  animation: enterFromBottomRight 0.7s ease-in-out;
 }
