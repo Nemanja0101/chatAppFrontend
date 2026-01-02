@@ -36,9 +36,44 @@ export const AuthProvider = ({ children }) => {
         return { ...prev, username: data.username };
       });
 
-      return response.success;
+      return data.success;
     } catch (error) {
       //re-throw for ui
+      throw error;
+    }
+  }
+
+  async function register(email, username, password, confirmPassword) {
+    try {
+      const response = await fetch(`${baseUrl}/api/v1/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          username: username,
+          password: password,
+          confirmPassword: confirmPassword,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => {});
+        throw new Error(errorData.message || `Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      console.log(data);
+
+      setUser((prev) => {
+        return { ...prev, username: data.username };
+      });
+
+      //send true/false
+      return data.success;
+    } catch (error) {
       throw error;
     }
   }
@@ -66,7 +101,9 @@ export const AuthProvider = ({ children }) => {
   }
 
   return (
-    <AuthContext value={{ user, getUsername, login }}>{children}</AuthContext>
+    <AuthContext value={{ user, getUsername, login, register }}>
+      {children}
+    </AuthContext>
   );
 };
 

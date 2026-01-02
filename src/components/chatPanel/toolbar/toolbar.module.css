@@ -1,0 +1,36 @@
+.toolbox {
+  padding: 2rem 0.5rem 0rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: 1px solid var(--comp-color);
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 50%;
+}
+
+.compColor {
+  color: var(--comp-color);
+}
+
+.btn:hover {
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+}
+
+.btn:hover .compColor {
+  color: var(--bg-primary);
+  animation: rotate 0.7s ease-in;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}

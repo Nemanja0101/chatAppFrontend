@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./css/index.css";
-import { RegisterWindow } from "./components/RegisterPage.jsx";
+import { RegisterWindow } from "./components/registrationPage/RegistrationPage.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LandingPageContent from "./components/landingPage/LandingPage.jsx";
 import NotFoundPage from "./components/NotFoundPage.jsx";
 import { LoginWindow } from "./components/loginPage/LoginPage.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
-import ChatPanel from "./components/ChatPanel.jsx";
+import ChatPanel from "./components/chatPanel/ChatPanel.jsx";
 import { StompProvider } from "./context/StompContext.jsx";
 
 const router = createBrowserRouter([
