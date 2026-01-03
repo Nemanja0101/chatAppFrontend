@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
+const baseUrl = import.meta.env.VITE_APP_URL;
+
 export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
   const [pageAndSize, setPageAndSize] = useState([0, 2]);
   const [receivedRequests, setReceivedRequests] = useState([]);
@@ -12,146 +14,156 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
     firstBtnRef.current?.focus();
   }, []);
 
-  function acceptReq(otherUser) {
-    fetch(`${baseUrl}/api/v1/friends/handleFriendReq`, {
-      method: "PATCH",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        otherUser: otherUser,
-        status: "ACCEPTED",
-      }),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Network response error");
-        }
+  async function acceptReq(otherUser) {
+    const url = `${baseUrl}/api/v1/friends/handleFriendReq`;
 
-        return res.json();
-      })
-      .then((data) => {
-        alert(data.message);
-      })
-      .finally(() => {
-        getReceivedRequests();
-      })
-      .catch((err) => console.error(err));
+    try {
+      let response = await fetch(url, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          otherUser: otherUser,
+          status: "ACCEPTED",
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      alert(data.message);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      getReceivedRequests();
+    }
   }
 
-  function rejectReq(otherUser) {
-    fetch(`${baseUrl}/api/v1/friends/handleFriendReq`, {
-      method: "PATCH",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        otherUser: otherUser,
-        status: "REJECTED",
-      }),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Network response error");
-        }
+  async function rejectReq(otherUser) {
+    const url = `${baseUrl}/api/v1/friends/handleFriendReq`;
 
-        return res.json();
-      })
-      .then((data) => {
-        getReceivedRequests();
-      })
-      .catch((err) => console.error(err));
+    try {
+      let response = await fetch(url, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          otherUser: otherUser,
+          status: "REJECTED",
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
+      }
+
+      let data = await response.json();
+      alert(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      getReceivedRequests();
+    }
   }
 
-  function cancelReq(otherUser) {
-    fetch(`${baseUrl}/api/v1/friends/handleFriendReq`, {
-      method: "PATCH",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        otherUser: otherUser,
-        status: "CANCELLED",
-      }),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Network response error");
-        }
+  async function cancelReq(otherUser) {
+    const url = `${baseUrl}/api/v1/friends/handleFriendReq`;
 
-        return res.json();
-      })
-      .then((data) => {
-        getReceivedRequests();
-      })
-      .catch((err) => console.error(err));
+    try {
+      let response = await fetch(url, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          otherUser: otherUser,
+          status: "CANCELLED",
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
+      }
+
+      let data = await response.json();
+      alert(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      getReceivedRequests();
+    }
   }
 
-  function getReceivedRequests() {
-    fetch(
-      `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`,
-      {
+  async function getReceivedRequests() {
+    const url = `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`;
+
+    try {
+      let response = await fetch(
+        `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
+      }
+
+      let data = await response.json();
+
+      if (Array.isArray(data.content)) {
+        setReceivedRequests((prev) =>
+          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
+        );
+      } else {
+        setReceivedRequests([]);
+        console.error("Wrong data format received from the server");
+      }
+    } catch (error) {
+      console.error(error);
+      setReceivedRequests([]);
+    }
+  }
+
+  async function getSentRequests() {
+    const url = `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=SENT`;
+
+    try {
+      let response = await fetch(url, {
         method: "GET",
         credentials: "include",
+      });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
       }
-    )
-      .then((res) => {
-        console.log("Raw data received: ", res);
-        if (!res.ok) {
-          throw new Error("Network response error");
-        }
 
-        return res.json();
-      })
-      .then((data) => {
-        console.log("Freinds that you have waiting:");
-        console.log(data);
-        if (Array.isArray(data.content)) {
-          setReceivedRequests((prev) =>
-            pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
-          );
-        } else {
-          setReceivedRequests([]);
-          console.error("Wrong data format received from the server");
-        }
-      })
-      .catch(() => setReceivedRequests([]));
-  }
+      let data = response.json();
 
-  function getSentRequests() {
-    fetch(
-      `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=SENT`,
-      {
-        method: "GET",
-        credentials: "include",
+      if (Array.isArray(data.content)) {
+        setSentRequests((prev) =>
+          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
+        );
+      } else {
+        setSentRequests([]);
+        console.error("Wrong data format received from the server");
       }
-    )
-      .then((res) => {
-        console.log("Raw data received: ", res);
-        if (!res.ok) {
-          throw new Error("Network response error");
-        }
-
-        return res.json();
-      })
-      .then((data) => {
-        console.log("Requests you've sent:");
-        console.log(data);
-        if (Array.isArray(data.content)) {
-          setSentRequests((prev) =>
-            pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
-          );
-        } else {
-          setSentRequests([]);
-          console.error("Wrong data format received from the server");
-        }
-      })
-      .catch(() => setSentRequests([]));
+    } catch (error) {
+      console.error(error);
+      setSentRequests([]);
+    }
   }
-
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
       <div className="bg-bgTo flex flex-col items-center justify-center p-4 h-[50%] md:h-[70%] sm:h-[85%] sm:p-7 w-[50%] gap-4 rounded-md">

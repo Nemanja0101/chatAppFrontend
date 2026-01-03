@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import style from "./fsWindow.module.css";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function FriendSearchWindow({ isToggled, toggleWindow }) {
   const [friendName, setFriendName] = useState("");
@@ -6,39 +9,39 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
   const [pageAndSize, setPageAndSize] = useState([0, 2]);
   const [moreAvaliable, setMoreAvaliable] = useState(false);
 
+  const [isLoading, setIsLoading] = useState(false);
+
   function handleFriendNameChange(e) {
     setFriendName(e.target.value);
     setPageAndSize([0, 2]);
-    setSearchResults([]);
   }
 
   function loadMorePages() {
     setPageAndSize((prev) => [prev[0] + 1, prev[1]]);
   }
 
-  function addFriend(friendName) {
-    fetch(`${baseUrl}/api/v1/friends/addFriend`, {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ friendName: friendName }),
-    })
-      .then((res) => {
-        console.log("Raw data received: ");
-        console.log(res);
-
-        if (!res.ok) {
-          throw new Error("Network response was not ok");
-        }
-
-        return res.json();
-      })
-      .then((data) => {
-        console.log("FRIEND REQUEST DATA: ");
-        console.log(data);
+  async function addFriend(friendName) {
+    try {
+      await fetch(`${baseUrl}/api/v1/friends/addFriend`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ friendName: friendName }),
       });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => {});
+        throw new Error(errData.message || `Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      console.log("Friend request data: ", data);
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   //data form:
@@ -51,99 +54,112 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
   //     totalPages : 1
 
   useEffect(() => {
-    if (friendName === null || friendName === "") {
+    if (!friendName.trim()) {
       setSearchResults([]);
+      setMoreAvaliable(false);
       return;
     }
 
-    const timerId = setTimeout(() => {
-      fetch(
-        `${baseUrl}/api/v1/user/allUsersContaining?partialUsername=${friendName}&page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
-        {
+    const controller = new AbortController();
+
+    const fetchData = async () => {
+      setIsLoading(true);
+      try {
+        const url = `${baseUrl}/api/v1/user/allUsersContaining?partialUsername=${friendName}&page=${pageAndSize[0]}&size=${pageAndSize[1]}`;
+        const response = await fetch(url, {
           method: "GET",
           credentials: "include",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => {});
+          throw new Error(errData.message || `Error: ${response.status}`);
         }
-      )
-        .then((res) => {
-          console.log("Raw data received: ");
-          console.log(res);
 
-          if (!res.ok) {
-            throw new Error("Network response was not ok");
-          }
+        const data = await response.json();
 
-          return res.json();
-        })
-        .then((data) => {
-          console.log("The data that i received from the backend: ");
-          console.log(data);
-
-          if (Array.isArray(data.content)) {
-            setSearchResults((prevResults) =>
-              pageAndSize[0] === 0
-                ? data.content
-                : [...prevResults, ...data.content]
-            );
-          } else {
-            setSearchResults([]);
-            console.error("The received data from the backend isn't an array");
-          }
-
+        if (Array.isArray(data.content)) {
+          setSearchResults((prevResults) =>
+            pageAndSize[0] === 0
+              ? data.content
+              : [...prevResults, ...data.content]
+          );
           setMoreAvaliable(!data.last);
-        })
-        .catch(() => setSearchResults([]));
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Fetch error: ", err);
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    const timerId = setTimeout(() => {
+      fetchData();
     }, 500);
 
     return () => {
       clearTimeout(timerId);
+      controller.abort();
     };
   }, [friendName, pageAndSize]);
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-      <div className="bg-bgTo flex flex-col items-center justify-center p-4 h-[50%] w-[50%] gap-4 rounded-md">
-        <h1 className="text-2xl">Add a friend</h1>
+    <div className={style.overlay}>
+      <section
+        aria-label="Panel for adding friends"
+        className={style.friendBox}
+      >
+        <h1 className={style.heading}>Add a friend</h1>
         <input
           type="text"
           placeholder="Search for a friend"
-          className="
-                        w-[90%] h-13 pl-6 pr-24 
-                        bg-white/5 text-white placeholder-white/40
-                        border border-white/10 rounded-2xl
-                        outline-none
-                        focus:border-white/30 focus:bg-white/10
-                        transition-all duration-200 ease-in-out
-                        shadow-lg"
+          className={style.input}
           onChange={handleFriendNameChange}
         />
 
-        <div className="flex flex-col gap-1 items-center justify-center w-[90%]">
-          {searchResults.length === 0 && friendName ? (
-            <p>Searching...</p>
-          ) : (
-            searchResults.map((user) => {
-              return (
-                <div
-                  key={user.username}
-                  className="flex-1 w-[95%] flex justify-between align-middle group hover:bg-hoverLightBLue"
-                >
-                  <p className="text-2xl">{user.username}</p>
-                  <button
-                    className="font-bold text-3xl hover:cursor-pointer text-center"
-                    onClick={() => addFriend(user.username)}
-                  >
-                    +
-                  </button>
-                </div>
-              );
-            })
+        <section
+          aria-label="Search results for a friend search"
+          className={`${style.searchResults} ${isLoading ? style.loading : ""}`}
+        >
+          {/* if we have no results but ARE loading them */}
+          {searchResults.length === 0 && isLoading && <p>Searching...</p>}
+
+          {/* if we have NO results but ARE DONE loading them */}
+          {searchResults.length === 0 && !isLoading && friendName && (
+            <p>No users found.</p>
           )}
-        </div>
+
+          {searchResults.map((user) => {
+            return (
+              <div
+                aria-label="Single result of a search"
+                key={user.username}
+                className={style.singleResult}
+              >
+                <p className={style.name}>{user.username}</p>
+                <button
+                  className={style.addBtn}
+                  onClick={() => addFriend(user.username)}
+                >
+                  +
+                </button>
+              </div>
+            );
+          })}
+        </section>
 
         {moreAvaliable && <button onClick={loadMorePages}>Load more..</button>}
 
-        <button onClick={() => toggleWindow(!isToggled)}>Close</button>
-      </div>
+        <button
+          className={style.closeBtn}
+          onClick={() => toggleWindow(!isToggled)}
+        >
+          Close
+        </button>
+      </section>
     </div>
   );
 }
