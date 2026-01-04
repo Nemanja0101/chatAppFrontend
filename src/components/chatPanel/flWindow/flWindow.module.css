@@ -1,0 +1,31 @@
+.overlay {
+  composes: overlay from "../window.module.css";
+}
+
+.flBox {
+  composes: defaultBox from "../window.module.css";
+  padding: 3rem;
+}
+
+.heading {
+  composes: heading from "../../../css/baseStyles.module.css";
+}
+
+.closeBtn {
+  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  width: 50%;
+}
+
+.subheading {
+  composes: subheading from "../../../css/baseStyles.module.css";
+}
+
+.resultsWrap {
+  outline: var(--outline-standard);
+  overflow: auto;
+  border-radius: 10px;
+  padding: 0.5rem;
+  min-height: 20vh;
+  width: 80%;
+  text-align: center;
+}

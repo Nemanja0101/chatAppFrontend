@@ -1,0 +1,64 @@
+.overlay {
+  composes: overlay from "../window.module.css";
+}
+
+.requestsBox {
+  composes: defaultBox from "../window.module.css";
+  padding: 3rem 2rem 3rem 2rem;
+}
+
+.tabWrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.tabBtn {
+  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  border-radius: 20px;
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.requestsWrap {
+  outline: var(--outline-standard);
+  overflow: auto;
+  border-radius: 10px;
+  padding: 0.5rem;
+  min-height: 20vh;
+  width: 80%;
+  text-align: center;
+}
+
+.subheading {
+  composes: subheading from "../../../css/baseStyles.module.css";
+}
+
+.closeBtn {
+  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  border-radius: 10px;
+  margin: 0;
+  font-size: 1.8rem;
+  width: 50%;
+}
+
+.singleRequest {
+  composes: result from "../window.module.css";
+}
+
+.singleRequest:hover {
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+}
+
+.cancelBtn {
+  composes: sideBtn from "../window.module.css";
+}
+
+.name {
+  composes: name from "../window.module.css";
+}
+
+.singleRequest:hover .cancelBtn {
+  background-color: var(--bg-primary);
+  color: var(--comp-color);
+}

@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import style from "./leftPanel.module.css";
-
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function LeftPanel() {
-  const [conversation, setConversations] = useState([]);
+  const [conversations, setConversations] = useState([]);
 
   useEffect(() => {
     async function getConvos() {
@@ -22,6 +21,7 @@ export default function LeftPanel() {
         const data = await response.json();
 
         console.log("ALL CONVERSATIONS FOR A USER: ", data);
+        setConversations(data);
       } catch (error) {
         console.log(error);
       }
@@ -29,9 +29,10 @@ export default function LeftPanel() {
   }, []);
 
   return (
-    <div className="leftPanel flex flex-col gap-6">
-      <AvatarBox />
-      <AvatarBox />
+    <div className={style.panel}>
+      {conversations.map((c) => {
+        return <AvatarBox name={c.title} lastMessage={c.lastMessage} />;
+      })}
       <AvatarBox />
       <AvatarBox />
       <AvatarBox />
@@ -39,15 +40,12 @@ export default function LeftPanel() {
   );
 }
 
-function AvatarBox() {
+function AvatarBox({ name, lastMessage }) {
   return (
-    <div className="avatarBox flex gap-4 bg-bgStandout rounded-md py-2 px-4">
-      <div className="avatarPhoto flex items-center justify-center flex-1">
-        <img src="" alt="Photo" className="bg-black rounded-[50%] size-12" />
-      </div>
-      <div className="avatarDesc flex flex-col flex-4 align-start justify-center">
-        <p>Person name</p>
-        <p>Last text from them...</p>
+    <div className={style.avatarBox}>
+      <div className={style.avatarDesc}>
+        <p className={style.name}>Person name</p>
+        <p className={style.lastMessage}>Last text from them...</p>
       </div>
     </div>
   );

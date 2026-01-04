@@ -1,0 +1,57 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--comp-colorOpacity);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.defaultBox {
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 50%;
+  min-height: 200px;
+  max-height: 90vh;
+  gap: 2rem;
+  border-radius: 10px;
+  box-shadow: var(--box-shadowPurple);
+  transition: height 0.3s ease;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem;
+  border-radius: 6px;
+  box-shadow: var(--box-shadow);
+  outline: var(--outline-standard);
+}
+
+.result:hover {
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+}
+
+.name {
+  font-size: 1.5rem;
+}
+
+.sideBtn {
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+  outline: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: var(--box-shadow);
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  text-align: center;
+}

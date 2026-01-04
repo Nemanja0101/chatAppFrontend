@@ -1,54 +1,59 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import style from "./flWindow.module.css";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function FriendListWindow({ isToggled, toggleWindow }) {
   const [friendsList, setFriendsList] = useState([]);
-  // const [pageAndSize, setPageAndSize] = useState([0,2]);
 
-  // useEffect(()=>{
+  useEffect(() => {
+    async function getFriends() {
+      try {
+        const url = `${baseUrl}/api/v1/friends/myFriends`;
+        let response = await fetch(url, {
+          method: "GET",
+          credentials: "include",
+        });
 
-  //      fetch(`${baseUrl}/api/v1/friends/myFriends?page=${pageAndSize[0]}&size=${pageAndSize[1]}`,
-  //         {
-  //             method: "GET",
-  //             credentials: "include"
-  //         }
-  //      )
-  //      .then(res=> res.json())
-  //      .then(data=> {
-  //         if(Array.isArray(data.content)){
-  //             setFriendsList(prev => {
-  //                 return pageAndSize[0] === 0
-  //                 ? data.content
-  //                 : [...prev, ...data.content]
+        if (!response.ok) {
+          const errData = await response.json().catch(() => {});
+          throw new Error(errData.message || `Error: ${response.status}`);
+        }
 
-  //             })
-  //         }
+        const data = await response.json();
 
-  //      })
+        setFriendsList(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  });
 
-  // }, [pageAndSize]);
-
-  // console.log("Friends list b4 render: ", friendsList)
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-      <div className="bg-bgTo flex flex-col items-center justify-center p-4 h-[50%] w-[50%] gap-4 rounded-md">
-        <h1 className="text-2xl">Friends list</h1>
+    <div className={style.overlay}>
+      <div className={style.flBox}>
+        <h1 className={style.heading}>Friends list</h1>
 
-        {/* 
-                   <ul>
-                    {   
-                        friendsList?.length == 0 ? 
-                        <li>No friends found</li>
-                        : friendsList.map(friend=>{
-                            return <li key={friend.username}>
-                                {friend.username}
-                            </li>
-                        })
-                    }
-                   </ul> */}
+        <ul className={style.resultsWrap}>
+          {friendsList?.length == 0 ? (
+            <li className={style.subheading}>No friends found</li>
+          ) : (
+            friendsList.map((friend) => {
+              return (
+                <li className={style.result} key={friend.username}>
+                  {friend.username}
+                </li>
+              );
+            })
+          )}
+        </ul>
 
-        <div className="flex flex-col gap-1 items-center justify-center w-[90%]"></div>
-
-        <button onClick={() => toggleWindow(!isToggled)}>Close</button>
+        <button
+          className={style.closeBtn}
+          onClick={() => toggleWindow(!isToggled)}
+        >
+          Close
+        </button>
       </div>
     </div>
   );

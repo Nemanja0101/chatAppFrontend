@@ -1,29 +1,10 @@
 .overlay {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-color: var(--comp-colorOpacity);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  composes: overlay from "../window.module.css";
 }
 
 .friendBox {
-  background-color: var(--bg-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+  composes: defaultBox from "../window.module.css";
   padding: 7rem 2rem;
-  width: 50%;
-  min-height: 200px;
-  max-height: 90vh;
-  gap: 2rem;
-  border-radius: 10px;
-  box-shadow: var(--box-shadowPurple);
-  transition: height 0.3s ease;
 }
 
 .heading {
@@ -54,18 +35,8 @@
 }
 
 .singleResult {
+  composes: result from "../window.module.css";
   width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem;
-  border-radius: 5px;
-  box-shadow: var(--box-shadow);
-  outline: 1px solid rgba(0, 0, 0, 0.5);
-}
-.singleResult:hover {
-  background-color: var(--comp-color);
-  color: var(--bg-primary);
 }
 
 .singleResult:hover .addBtn {
@@ -74,22 +45,18 @@
 }
 
 .name {
-  font-size: 1.5rem;
+  composes: name from "../window.module.css";
 }
 
 .addBtn {
-  background-color: var(--comp-color);
-  color: var(--bg-primary);
-  outline: none;
-  font-weight: bold;
-  font-size: 1.1rem;
-  box-shadow: var(--box-shadow);
-  padding: 0.2rem 0.5rem;
-  border-radius: 8px;
-  text-align: center;
+  composes: sideBtn from "../window.module.css";
 }
 
 .closeBtn {
   composes: defaultBtn from "../../../css/baseStyles.module.css";
   width: 50%;
+}
+
+.result {
+  composes: result from "../window.module.css";
 }

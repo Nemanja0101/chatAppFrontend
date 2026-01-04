@@ -104,6 +104,9 @@ table {
   --box-shadowPurple: var(--comp-color) -1px -1px, var(--comp-color) 6px 8px,
     #5728ae 10px 12px, #7d43ea 14px 16px;
 
+  --outline-standard: 1px solid rgba(0, 0, 0, 0.5);
+  --outline-stronger: 1px solid rgba(0, 0, 0, 0.8);
+
   /* Font */
   --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
