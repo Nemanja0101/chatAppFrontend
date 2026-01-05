@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useStomp } from "../../../context/StompContext";
 import { useAuth } from "../../../context/AuthContext";
 
+import style from "./rightPanel.module.css";
+
 export default function RightPanel() {
   const { connected, sendMessage } = useStomp();
   const { user } = useAuth();
@@ -35,36 +37,21 @@ export default function RightPanel() {
   }
 
   return (
-    <div className="flex-1 h-full flex flex-col justify-end pb-6 px-4">
-      <div className="w-full max-w-4xl mx-auto relative">
+    <section aria-label="chat box display" className={style.chatContainer}>
+      <div className={style.chatBoxWrap} aria-label="box for sending messages">
         <input
+          aria-label="Input for sending a message to the selected user"
           type="text"
           placeholder="Type a message..."
-          className="
-            w-full h-13 pl-6 pr-24 
-            bg-white/5 text-white placeholder-white/40
-            border border-white/10 rounded-2xl
-            outline-none
-            focus:border-white/30 focus:bg-white/10
-            transition-all duration-200 ease-in-out
-            shadow-lg"
+          className={style.chatInput}
           onChange={handleMessageChange}
           onKeyDown={handleKeyDown}
         />
 
-        <button
-          className="
-            absolute right-2 top-1/2 -translate-y-1/2
-            bg-transparent hover:bg-bgVia
-            text-textPrimary font-medium text-sm
-            px-6 py-2.5 rounded-xl
-            transition-all hover:scale-105 active:scale-95
-            "
-          onClick={handleSend}
-        >
+        <button className={style.sendBtn} onClick={handleSend}>
           SEND
         </button>
       </div>
-    </div>
+    </section>
   );
 }

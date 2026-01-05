@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import style from "./fsWindow.module.css";
+import { useErrors } from "../../../context/ErrorContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -22,7 +23,7 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
 
   async function addFriend(friendName) {
     try {
-      await fetch(`${baseUrl}/api/v1/friends/addFriend`, {
+      let response = await fetch(`${baseUrl}/api/v1/friends/addFriend`, {
         method: "POST",
         credentials: "include",
         headers: {

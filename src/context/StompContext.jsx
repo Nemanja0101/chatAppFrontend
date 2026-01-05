@@ -17,7 +17,8 @@ export const StompProvider = ({ children }) => {
     const client = new Client({
       webSocketFactory: () => new SockJS(`${baseUrl}/chatServer`),
       connectionTimeout: 5000,
-      // debug : (message) => console.log("Custom debug message received: ", message)
+      debug: (message) =>
+        console.log("Custom debug message received: ", message),
     });
 
     //frame here refers to the CONNECT frame received from the stomp
@@ -32,12 +33,12 @@ export const StompProvider = ({ children }) => {
 
       //Maybe subscribe immediately
       client.subscribe("/topic/messages", (msg) => {
-        // console.log("Message received:", JSON.parse(msg.body));
+        console.log("Message received:", JSON.parse(msg.body));
       });
 
       client.subscribe("/user/queue/private", (msg) => {
-        // console.log("Private message received: " + msg.body);
-        // console.log("after parsing: " + JSON.parse(msg.body));
+        console.log("Private message received: " + msg.body);
+        console.log("after parsing: " + JSON.parse(msg.body));
       });
     };
 

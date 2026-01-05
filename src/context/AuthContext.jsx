@@ -65,8 +65,6 @@ export const AuthProvider = ({ children }) => {
 
       const data = await response.json();
 
-      console.log(data);
-
       setUser((prev) => {
         return { ...prev, username: data.username };
       });
