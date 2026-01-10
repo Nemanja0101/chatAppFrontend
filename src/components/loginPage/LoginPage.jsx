@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import style from "./loginPage.module.css";
 import { useAuth } from "../../context/AuthContext";
 import baseStyles from "../../css/baseStyles.module.css";
-import { ErrorBox } from "../reusable/ErrorBox";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 

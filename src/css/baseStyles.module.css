@@ -109,15 +109,14 @@
 } */
 
 .defaultBtn {
-  margin-top: 1rem;
   background-color: var(--comp-color);
   color: var(--bg-primary);
   outline: none;
   border: 0.5px solid var(--comp-color);
   font-weight: bold;
-  font-size: 2rem;
+  font-size: 1.3rem;
   box-shadow: var(--box-shadow);
-  padding: 1rem 2rem;
+  padding: 0.8rem 1.8rem;
   border-radius: 5px;
   transition: 0.2s ease-in;
   animation: enter 0.7s ease-in-out;

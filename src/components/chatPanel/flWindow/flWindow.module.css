@@ -4,7 +4,7 @@
 
 .flBox {
   composes: defaultBox from "../window.module.css";
-  padding: 3rem;
+  padding: 2rem;
 }
 
 .heading {
@@ -23,9 +23,39 @@
 .resultsWrap {
   outline: var(--outline-standard);
   overflow: auto;
-  border-radius: 10px;
-  padding: 0.5rem;
-  min-height: 20vh;
-  width: 80%;
+  border-radius: 3px;
+  min-height: 60vh;
+  width: 100%;
   text-align: center;
+}
+
+.result {
+  padding: 0.3rem 0.6rem 0.3rem 0.6rem;
+  text-align: start;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+  font-size: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sideBtn {
+  padding: 0.3rem;
+  outline: var(--outline-standard);
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+  border-radius: 5px;
+  font-weight: normal;
+}
+
+.result:hover {
+  background-color: var(--accent-color);
+  color: var(--bg-primary);
+}
+
+.result:hover .sideBtn {
+  cursor: pointer;
+  background-color: var(--bg-primary);
+  color: var(--comp-color);
 }

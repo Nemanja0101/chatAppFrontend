@@ -9,7 +9,8 @@ import { LoginWindow } from "./components/loginPage/LoginPage.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import ChatPanel from "./components/chatPanel/ChatPanel.jsx";
 import { StompProvider } from "./context/StompContext.jsx";
-import ErrorProvider from "./context/ErrorContext.jsx";
+import InformationProvider from "./context/InfoContext.jsx";
+import InformationRenderer from "./components/reusable/popUps/infoBox/InfoBox.jsx";
 
 const router = createBrowserRouter([
   {
@@ -33,12 +34,13 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ErrorProvider>
+    <InformationProvider>
+      <InformationRenderer />
       <AuthProvider>
         <StompProvider>
           <RouterProvider router={router} />
         </StompProvider>
       </AuthProvider>
-    </ErrorProvider>
+    </InformationProvider>
   </StrictMode>
 );

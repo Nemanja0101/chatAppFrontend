@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import style from "./frWindow.module.css";
+import { useInfo } from "../../../context/InfoContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -8,6 +9,8 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
   const [receivedRequests, setReceivedRequests] = useState([]);
   const [sentRequests, setSentRequests] = useState([]);
   const [activeTab, setActiveTab] = useState("RECEIVED");
+
+  const { showInfo } = useInfo();
 
   const firstBtnRef = useRef(null);
 
@@ -31,45 +34,39 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
         }),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
+        throw new Error(data.message || `Error: ${response.status}`);
       }
 
-      const data = await response.json();
-      alert(data.message);
+      showInfo({ type: "confirmation", message: data.message });
     } catch (error) {
-      console.error(error);
+      showInfo({ type: "error", message: error.message });
     } finally {
       getReceivedRequests();
     }
   }
-
   async function rejectReq(otherUser) {
     const url = `${baseUrl}/api/v1/friends/handleFriendReq`;
 
     try {
-      let response = await fetch(url, {
+      const response = await fetch(url, {
         method: "PATCH",
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          otherUser: otherUser,
-          status: "REJECTED",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otherUser, status: "REJECTED" }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
+        throw new Error(data.message || `Error: ${response.status}`);
       }
 
-      let data = await response.json();
-      alert(data);
-    } catch (error) {
-      console.error(error);
+      showInfo({ type: "confirmation", message: data.message });
+    } catch (err) {
+      showInfo({ type: "error", message: err.message });
     } finally {
       getReceivedRequests();
     }
@@ -79,27 +76,22 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
     const url = `${baseUrl}/api/v1/friends/handleFriendReq`;
 
     try {
-      let response = await fetch(url, {
+      const response = await fetch(url, {
         method: "PATCH",
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          otherUser: otherUser,
-          status: "CANCELLED",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otherUser, status: "CANCELLED" }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
+        throw new Error(data.message || `Error: ${response.status}`);
       }
 
-      let data = await response.json();
-      alert(data);
-    } catch (error) {
-      console.error(error);
+      showInfo({ type: "confirmation", message: data.message });
+    } catch (err) {
+      showInfo({ type: "error", message: err.message });
     } finally {
       getReceivedRequests();
     }
@@ -109,19 +101,15 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
     const url = `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`;
 
     try {
-      let response = await fetch(
-        `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=RECEIVED`,
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
-      if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
-      }
+      const response = await fetch(url, {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json().catch(() => ({}));
 
-      let data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || `Error: ${response.status}`);
+      }
 
       if (Array.isArray(data.content)) {
         setReceivedRequests((prev) =>
@@ -131,8 +119,8 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
         setReceivedRequests([]);
         console.error("Wrong data format received from the server");
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       setReceivedRequests([]);
     }
   }
@@ -141,18 +129,15 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
     const url = `${baseUrl}/api/v1/friends/fetchFriendRequests?page=${pageAndSize[0]}&size=${pageAndSize[1]}&mode=SENT`;
 
     try {
-      let response = await fetch(url, {
+      const response = await fetch(url, {
         method: "GET",
         credentials: "include",
       });
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
+        throw new Error(data.message || `Error: ${response.status}`);
       }
-
-      let data = await response.json();
-
-      console.log(data);
 
       if (Array.isArray(data.content)) {
         setSentRequests((prev) =>
@@ -162,8 +147,8 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
         setSentRequests([]);
         console.error("Wrong data format received from the server");
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       setSentRequests([]);
     }
   }

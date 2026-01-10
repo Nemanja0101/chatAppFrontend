@@ -14,10 +14,9 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  width: 50%;
-  min-height: 200px;
-  max-height: 90vh;
-  gap: 2rem;
+  width: 40%;
+  max-height: 80vh;
+  gap: 1.7rem;
   border-radius: 10px;
   box-shadow: var(--box-shadowPurple);
   transition: height 0.3s ease;
@@ -27,7 +26,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.7rem;
+  padding: 0.6rem;
   border-radius: 6px;
   box-shadow: var(--box-shadow);
   outline: var(--outline-standard);
@@ -39,7 +38,7 @@
 }
 
 .name {
-  font-size: 1.5rem;
+  font-size: 1.1rem;
 }
 
 .sideBtn {
@@ -47,9 +46,9 @@
   color: var(--bg-primary);
   outline: none;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1rem;
   box-shadow: var(--box-shadow);
-  padding: 0.2rem 0.5rem;
+  padding: 0.1rem 0.4rem;
   border-radius: 8px;
   text-align: center;
 }

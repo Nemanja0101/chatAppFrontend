@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import style from "./fsWindow.module.css";
-import { useErrors } from "../../../context/ErrorContext";
+import { useInfo } from "../../../context/InfoContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -11,6 +11,8 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
   const [moreAvaliable, setMoreAvaliable] = useState(false);
 
   const [isLoading, setIsLoading] = useState(false);
+
+  const { showInfo } = useInfo();
 
   function handleFriendNameChange(e) {
     setFriendName(e.target.value);
@@ -23,25 +25,23 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
 
   async function addFriend(friendName) {
     try {
-      let response = await fetch(`${baseUrl}/api/v1/friends/addFriend`, {
+      const response = await fetch(`${baseUrl}/api/v1/friends/addFriend`, {
         method: "POST",
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ friendName: friendName }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ friendName }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const errData = await response.json().catch(() => {});
-        throw new Error(errData.message || `Error: ${response.status}`);
+        throw new Error(data.message || `Error: ${response.status}`);
       }
 
-      const data = await response.json();
-
-      console.log("Friend request data: ", data);
+      // success
+      showInfo({ type: "confirmation", message: data.message });
     } catch (err) {
-      console.error(err);
+      showInfo({ type: "error", message: err.message });
     }
   }
 

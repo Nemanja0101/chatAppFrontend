@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import baseStyles from "../../css/baseStyles.module.css";
 import style from "./registerPage.module.css";
 import { useAuth } from "../../context/AuthContext";
-import { ErrorBox } from "../reusable/ErrorBox";
 import { useRef } from "react";
 import { useEffect } from "react";
 

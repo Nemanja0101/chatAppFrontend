@@ -2,18 +2,21 @@ import { useEffect } from "react";
 import style from "./alertbox.module.css";
 import { useErrors } from "../../../context/ErrorContext";
 
+// for deletion
 export default function ErrorRenderer() {
-  const { errorBoxVisible, errorArray, removeError } = useErrors();
+  const { errorBoxVisible, errorMap, removeError } = useErrors();
 
   if (!errorBoxVisible) return null;
+  // if (errorMap.size() < 1) return null;
 
   return (
     <div className={style.errorContainer}>
-      {errorArray.map((msg, index) => (
+      {Array.from(errorMap.entries()).map(([id, { title, message }]) => (
         <AlertBox
-          key={index}
-          message={msg}
-          onClose={() => removeError(index)}
+          key={id}
+          title={title}
+          message={message}
+          onClose={() => removeError(id)}
         />
       ))}
     </div>
@@ -23,7 +26,6 @@ export default function ErrorRenderer() {
 function AlertBox({ title, message, onClose }) {
   useEffect(() => {
     const timeoutId = setTimeout(onClose, 2000);
-
     return () => clearTimeout(timeoutId);
   }, [onClose]);
 

@@ -4,7 +4,7 @@
 
 .requestsBox {
   composes: defaultBox from "../window.module.css";
-  padding: 3rem 2rem 3rem 2rem;
+  padding: 2rem;
 }
 
 .tabWrap {
@@ -14,9 +14,8 @@
 }
 .tabBtn {
   composes: defaultBtn from "../../../css/baseStyles.module.css";
-  border-radius: 20px;
-  margin: 0;
-  font-size: 1.8rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
 }
 
 .requestsWrap {

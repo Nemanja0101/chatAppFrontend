@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import style from "./leftPanel.module.css";
+import { useConvoContext } from "../../../context/ConversationContext";
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function LeftPanel() {
-  const [conversations, setConversations] = useState([]);
+  const { conversations, setAll } = useConvoContext();
 
   useEffect(() => {
     async function getConvos() {
@@ -13,17 +14,14 @@ export default function LeftPanel() {
           credentials: "include",
         });
 
-        if (!response.ok) {
-          let errData = await response.json().catch(() => {});
-          throw new Error(errData.message || `Error: ${response.status}`);
-        }
-
         const data = await response.json();
 
-        console.log("ALL CONVERSATIONS FOR A USER: ", data);
-        setConversations(data);
+        if (!response.ok) {
+          throw new Error(data.message || `Error: ${response.status}`);
+        }
+        setAll(data);
       } catch (error) {
-        console.log(error);
+        showInfo({ type: "error", message: error.message });
       }
     }
   }, []);
@@ -31,11 +29,10 @@ export default function LeftPanel() {
   return (
     <div className={style.panel}>
       {conversations.map((c) => {
-        return <AvatarBox name={c.title} lastMessage={c.lastMessage} />;
+        return (
+          <AvatarBox key={c.title} name={c.title} lastMessage={c.lastMessage} />
+        );
       })}
-      <AvatarBox />
-      <AvatarBox />
-      <AvatarBox />
     </div>
   );
 }
@@ -44,8 +41,8 @@ function AvatarBox({ name, lastMessage }) {
   return (
     <div className={style.avatarBox}>
       <div className={style.avatarDesc}>
-        <p className={style.name}>Person name</p>
-        <p className={style.lastMessage}>Last text from them...</p>
+        <p className={style.name}>{name}</p>
+        <p className={style.lastMessage}>{lastMessage}</p>
       </div>
     </div>
   );
