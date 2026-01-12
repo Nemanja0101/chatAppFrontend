@@ -76,32 +76,34 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  async function getUsername() {
-    try {
-      const response = await fetch(`${baseUrl}/api/v1/user/me`, {
-        method: "GET",
-        credentials: "include",
-      });
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || "Error: ${response.status}");
-      }
+  useEffect(() => {
+    async function getUsername() {
+      try {
+        const response = await fetch(`${baseUrl}/api/v1/user/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || "Error: ${response.status}");
+        }
 
-      //this ignores email for now
-      const data = await response.json();
-      setUser((prev) => {
-        return { ...prev, username: data.username };
-      });
-    } catch (error) {
-      //re-throw for ui
-      throw error;
+        //this ignores email for now
+        const data = await response.json();
+        setUser((prev) => {
+          return { ...prev, username: data.username };
+        });
+      } catch (error) {
+        //re-throw for ui
+        throw error;
+      }
     }
-  }
+
+    getUsername();
+  }, []);
 
   return (
-    <AuthContext value={{ user, getUsername, login, register }}>
-      {children}
-    </AuthContext>
+    <AuthContext value={{ user, login, register }}>{children}</AuthContext>
   );
 };
 

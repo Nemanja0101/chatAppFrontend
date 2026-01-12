@@ -11,6 +11,7 @@ import ChatPanel from "./components/chatPanel/ChatPanel.jsx";
 import { StompProvider } from "./context/StompContext.jsx";
 import InformationProvider from "./context/InfoContext.jsx";
 import InformationRenderer from "./components/reusable/popUps/infoBox/InfoBox.jsx";
+import ConversationProvider from "./context/ConversationContext.jsx";
 
 const router = createBrowserRouter([
   {
@@ -37,9 +38,11 @@ createRoot(document.getElementById("root")).render(
     <InformationProvider>
       <InformationRenderer />
       <AuthProvider>
-        <StompProvider>
-          <RouterProvider router={router} />
-        </StompProvider>
+        <ConversationProvider>
+          <StompProvider>
+            <RouterProvider router={router} />
+          </StompProvider>
+        </ConversationProvider>
       </AuthProvider>
     </InformationProvider>
   </StrictMode>

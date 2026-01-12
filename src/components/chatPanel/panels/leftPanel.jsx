@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import style from "./leftPanel.module.css";
 import { useConvoContext } from "../../../context/ConversationContext";
 const baseUrl = import.meta.env.VITE_APP_URL;
+import { useInfo } from "../../../context/InfoContext";
 
 export default function LeftPanel() {
-  const { conversations, setAll } = useConvoContext();
+  const { conversations, setAll, setActiveConversation } = useConvoContext();
+  const { showInfo } = useInfo();
 
   useEffect(() => {
     async function getConvos() {
@@ -19,30 +21,43 @@ export default function LeftPanel() {
         if (!response.ok) {
           throw new Error(data.message || `Error: ${response.status}`);
         }
-        setAll(data);
+        console.log(data?.conversations[0].participants);
+        setAll(data.conversations);
+        showInfo({ type: "x", message: "Welcome!" });
       } catch (error) {
         showInfo({ type: "error", message: error.message });
       }
     }
+
+    getConvos();
   }, []);
 
   return (
     <div className={style.panel}>
       {conversations.map((c) => {
         return (
-          <AvatarBox key={c.title} name={c.title} lastMessage={c.lastMessage} />
+          <AvatarBox
+            onClick={() => setActiveConversation(c)}
+            key={c.id}
+            name={c.title}
+            lastMessage={c.lastMessage}
+            unreadCount={c.unreadCount}
+          />
         );
       })}
     </div>
   );
 }
 
-function AvatarBox({ name, lastMessage }) {
+function AvatarBox({ name, lastMessage, onClick, unreadCount }) {
   return (
-    <div className={style.avatarBox}>
+    <div onClick={onClick} className={style.avatarBox}>
       <div className={style.avatarDesc}>
         <p className={style.name}>{name}</p>
         <p className={style.lastMessage}>{lastMessage}</p>
+      </div>
+      <div aria-label="Unread messages" className={style.unreadBubble}>
+        {unreadCount}
       </div>
     </div>
   );

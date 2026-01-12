@@ -1,6 +1,7 @@
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useConvoContext } from "./ConversationContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -10,6 +11,7 @@ const StompContext = createContext();
 export const StompProvider = ({ children }) => {
   const clientRef = useRef(null);
   const [connected, setConnected] = useState(false);
+  const { determineIncomingMessageDestination } = useConvoContext();
 
   useEffect(() => {
     //establish a connection
@@ -37,8 +39,7 @@ export const StompProvider = ({ children }) => {
       });
 
       client.subscribe("/user/queue/private", (msg) => {
-        console.log("Private message received: " + msg.body);
-        console.log("after parsing: " + JSON.parse(msg.body));
+        determineIncomingMessageDestination(JSON.parse(msg.body));
       });
     };
 
