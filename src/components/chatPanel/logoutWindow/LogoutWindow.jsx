@@ -5,12 +5,14 @@ import style from "./logoutwindow.module.css";
 import { useAuth } from "../../../context/AuthContext";
 import { useInfo } from "../../../context/InfoContext";
 import { useConvoContext } from "../../../context/ConversationContext";
+import { useStomp } from "../../../context/StompContext";
 
 export default function LogoutWindow({ isToggled, toggleWindow }) {
   const navigate = useNavigate();
   const { setUser } = useAuth();
   const { showInfo } = useInfo();
   const { setConversations, setActiveConversation } = useConvoContext();
+  const { disconnect } = useStomp();
 
   async function handleLogout() {
     try {
@@ -24,6 +26,7 @@ export default function LogoutWindow({ isToggled, toggleWindow }) {
       }
       // TODO: clear client state, redirect, etc.
       setUser(null);
+      disconnect();
       setConversations([]);
       setActiveConversation(null);
       navigate("/");

@@ -2,12 +2,14 @@ import { createContext, useEffect, useState, useContext } from "react";
 
 const AuthContext = createContext(null);
 const baseUrl = import.meta.env.VITE_APP_URL;
-
-// object for email is left here for the sole purpose of it being used in the control, user panel later.
+import { useInfo } from "./InfoContext";
+import { useMemo } from "react";
 
 export const AuthProvider = ({ children }) => {
-  // {username, email object}
-  const [user, setUser] = useState({ username: "" });
+  const [user, setUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const { showInfo } = useInfo();
 
   async function login(email, password) {
     try {
@@ -32,9 +34,8 @@ export const AuthProvider = ({ children }) => {
 
       const data = await response.json();
 
-      setUser((prev) => {
-        return { ...prev, username: data.username };
-      });
+      setUser({ username: data.username });
+      setIsAuthenticated(true);
 
       return data.success;
     } catch (error) {
@@ -65,9 +66,8 @@ export const AuthProvider = ({ children }) => {
 
       const data = await response.json();
 
-      setUser((prev) => {
-        return { ...prev, username: data.username };
-      });
+      setUser({ username: data.username });
+      setIsAuthenticated(true);
 
       //send true/false
       return data.success;
@@ -91,23 +91,33 @@ export const AuthProvider = ({ children }) => {
 
         //this ignores email for now
         const data = await response.json();
-        setUser((prev) => {
-          return { ...prev, username: data.username };
-        });
-      } catch (error) {
-        //re-throw for ui
-        throw error;
+        setUser({ username: data.username });
+        setIsAuthenticated(true);
+      } catch (err) {
+        setUser(null); // user not logged in
+        setIsAuthenticated(false);
+        showInfo({ type: "error", message: err.message });
+      } finally {
+        setIsLoading(false);
       }
     }
 
     getUsername();
   }, []);
 
-  return (
-    <AuthContext value={{ user, login, register, setUser }}>
-      {children}
-    </AuthContext>
+  const contextValue = useMemo(
+    () => ({
+      user,
+      login,
+      register,
+      setUser,
+      isAuthenticated,
+      isLoading,
+    }),
+    [user, isAuthenticated, isLoading]
   );
+
+  return <AuthContext value={contextValue}>{children}</AuthContext>;
 };
 
 //not necessary

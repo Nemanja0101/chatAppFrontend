@@ -3,6 +3,7 @@ import SockJS from "sockjs-client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useConvoContext } from "./ConversationContext";
 import { useAuth } from "./AuthContext";
+import { useMemo } from "react";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -64,6 +65,15 @@ export const StompProvider = ({ children }) => {
     };
   }, [user]);
 
+  const disconnect = () => {
+    if (clientRef.current && connected) {
+      clientRef.current.deactivate();
+      setConnected(false);
+      clientRef.current = null;
+      console.log("STOMP client disconnected manually");
+    }
+  };
+
   const sendMessage = (dest, tempMsgObject) => {
     if (clientRef.current && connected) {
       clientRef.current.publish({
@@ -77,13 +87,17 @@ export const StompProvider = ({ children }) => {
     }
   };
 
-  return (
-    <StompContext.Provider
-      value={{ connected, sendMessage, client: clientRef.current }}
-    >
-      {children}
-    </StompContext.Provider>
+  const contextValue = useMemo(
+    () => ({
+      connected,
+      sendMessage,
+      client: clientRef.current,
+      disconnect,
+    }),
+    [connected]
   );
+
+  return <StompContext value={contextValue}>{children}</StompContext>;
 };
 
 export const useStomp = () => useContext(StompContext);

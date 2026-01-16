@@ -12,31 +12,21 @@ errorsMap.set("password", false);
 
 export function LoginWindow() {
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
 
-  const [errorMessages, setErrorMessages] = useState([]);
-
-  const intervalRef = useRef(0);
-
-  const navigate = useNavigate();
-
   async function handleSubmit(e) {
     e.preventDefault();
-    setErrorMessages([]);
 
     let status;
     try {
       status = await login(formData.email, formData.password);
     } catch (error) {
-      setErrorMessages((prev) =>
-        Array.isArray(error.message)
-          ? [...prev, ...error.message]
-          : [...prev, error.message]
-      );
+      showInfo({ type: "error", message: error.message });
     }
 
     if (status) {
@@ -93,8 +83,6 @@ export function LoginWindow() {
         <button className={baseStyles.defaultBtn} type="submit">
           Login
         </button>
-
-        {errorMessages.length > 0 && <ErrorBox messages={errorMessages} />}
       </form>
     </div>
   );

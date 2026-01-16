@@ -1,9 +1,19 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
-import { useEffect, useState } from "react";
 import landingPageStyle from "./landingPage.module.css";
+import { useAuth } from "../../context/AuthContext";
+import { useEffect } from "react";
 
 export default function HomePageComp() {
+  const { user, isAuthenticated } = useAuth();
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/chatPanel");
+    }
+  }, [user, navigate]);
+
   return (
     <>
       <Header />
