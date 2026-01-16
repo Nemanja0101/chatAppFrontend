@@ -185,12 +185,18 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
             ) : (
               receivedRequests.map((req) => (
                 <div key={req.requestSender} className={style.singleRequest}>
-                  <p className="text-2xl">{req.requestSender}</p>
-                  <div className="flex gap-5">
-                    <button onClick={() => acceptReq(req.requestSender)}>
+                  <p>{req.requestSender}</p>
+                  <div className={style.btnWrap}>
+                    <button
+                      className={style.acceptBtn}
+                      onClick={() => acceptReq(req.requestSender)}
+                    >
                       Accept
                     </button>
-                    <button onClick={() => rejectReq(req.requestSender)}>
+                    <button
+                      className={style.rejectBtn}
+                      onClick={() => rejectReq(req.requestSender)}
+                    >
                       Reject
                     </button>
                   </div>

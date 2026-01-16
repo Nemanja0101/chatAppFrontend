@@ -1,11 +1,19 @@
 .toolbox {
   background-color: var(--bg-primary);
-  padding: 2rem 1rem 0rem 1rem;
+  padding: 2rem 1rem 1rem 1rem;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 3rem;
   box-shadow: rgba(48, 48, 95, 0.7) 2px 5px 4px -2px,
     rgba(0, 0, 0, 0.6) 1px 2px 1px -3px;
+}
+
+.friendsControls {
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .btn {

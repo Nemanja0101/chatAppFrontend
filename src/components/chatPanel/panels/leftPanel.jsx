@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import style from "./leftPanel.module.css";
 import { useConvoContext } from "../../../context/ConversationContext";
-const baseUrl = import.meta.env.VITE_APP_URL;
 import { useInfo } from "../../../context/InfoContext";
+
+const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function LeftPanel() {
   const { conversations, setAll, setActiveConversation } = useConvoContext();
@@ -31,6 +32,9 @@ export default function LeftPanel() {
 
     getConvos();
   }, []);
+
+  console.log("All convos:");
+  console.log(conversations);
 
   return (
     <div className={style.panel}>

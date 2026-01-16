@@ -21,6 +21,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-right: 1rem;
+  padding-left: 1rem;
 }
 
 .messageBubble {
@@ -58,17 +59,30 @@
   margin-top: 2px;
 }
 
+.messageMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.messageStatus svg {
+  display: block;
+}
+
 .inputWrap {
   display: flex;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 2rem 0rem 0.2rem;
   gap: 0.5rem;
   background-color: transparent;
+  align-items: center;
 }
 
 .chatInput {
-  width: 75%;
-  max-width: 80%;
-  height: 2.7rem;
+  width: 90%;
+  max-width: 90%;
+  height: 3rem;
   padding-left: 1.5rem;
   padding-right: 6rem;
 
@@ -95,7 +109,7 @@
   background-color: transparent;
   font-size: 1rem;
   font-weight: bold;
-  height: 2.7rem;
+  height: 3rem;
   padding-left: 1rem;
   padding-right: 1rem;
   text-align: center;

@@ -2,6 +2,7 @@ import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useConvoContext } from "./ConversationContext";
+import { useAuth } from "./AuthContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -12,6 +13,7 @@ export const StompProvider = ({ children }) => {
   const clientRef = useRef(null);
   const [connected, setConnected] = useState(false);
   const { determineIncomingMessageDestination } = useConvoContext();
+  const { user } = useAuth();
 
   useEffect(() => {
     //establish a connection
@@ -60,13 +62,17 @@ export const StompProvider = ({ children }) => {
     return () => {
       client.deactivate();
     };
-  }, []);
+  }, [user]);
 
-  const sendMessage = (dest, body) => {
+  const sendMessage = (dest, tempMsgObject) => {
     if (clientRef.current && connected) {
       clientRef.current.publish({
         destination: dest,
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          tempId: tempMsgObject.tempId,
+          content: tempMsgObject.content,
+          conversationId: tempMsgObject.conversationId,
+        }),
       });
     }
   };

@@ -1,0 +1,31 @@
+.overlay {
+  composes: overlay from "../window.module.css";
+}
+
+.logoutBox {
+  composes: defaultBox from "../window.module.css";
+  padding: 1.6rem;
+  gap: 1rem;
+  width: 30%;
+}
+
+.heading {
+  composes: heading from "../../../css/baseStyles.module.css";
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.confirmBtn {
+  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+}
+
+.cancelBtn {
+  composes: defaultBtn from "../../../css/baseStyles.module.css";
+}

@@ -88,7 +88,7 @@ export function RegisterWindow() {
       if (!passwordPattern.test(formData.password) && formData.password != "") {
         newMap.set(
           "password",
-          "Requirements: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 symbol (@,#,$,%,^,&,+,=,!,?)"
+          "8+ chars, 1 uppercase and lowercase, 1 number, 1 symbol (@,#,$,%,^,&,+,=,!,?)"
         );
       } else {
         newMap.delete("password");
@@ -124,8 +124,7 @@ export function RegisterWindow() {
             id="emailInput"
             name="email"
             value={formData.email}
-            placeholder="Email"
-            className={`${baseStyles.input} ${
+            className={`${style.registerField} ${
               errorMessages.has("email") ? style.inputError : ""
             }`}
             required
@@ -147,8 +146,7 @@ export function RegisterWindow() {
             id="nameInput"
             name="username"
             value={formData.username}
-            placeholder="Username"
-            className={`${baseStyles.input} ${style.registerInput}`}
+            className={`${style.registerField} ${style.registerInput}`}
             required
           />
         </section>
@@ -163,8 +161,7 @@ export function RegisterWindow() {
             id="passwordInput"
             name="password"
             value={formData.password}
-            placeholder="Password"
-            className={`${baseStyles.input} ${
+            className={`${style.registerField} ${
               errorMessages.has("password") ? style.inputError : ""
             }`}
             required
@@ -192,8 +189,7 @@ export function RegisterWindow() {
             id="confirmPasswordInput"
             name="confirmPassword"
             value={formData.confirmPassword}
-            placeholder="Confirm password"
-            className={`${baseStyles.input} ${
+            className={`${style.registerField} ${
               errorMessages.has("passwordMatch") ? style.inputError : ""
             }`}
             required

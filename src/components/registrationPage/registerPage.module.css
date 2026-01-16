@@ -1,21 +1,20 @@
 .registerForm {
   composes: formWrap from "../../css/baseStyles.module.css";
-  padding: 4rem;
-  grid-template-columns: 1fr 1fr;
+  padding: 2rem;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
-  row-gap: 4rem;
-  width: 50%;
-  height: 75vh;
+  /* row-gap: 4rem; */
+  width: 40%;
+  max-width: 70vh;
+  max-height: 90vh;
 }
 
 .heading {
   composes: heading from "../../css/baseStyles.module.css";
-  grid-column: 1 / -1;
 }
 
 .registerBtn {
   composes: defaultBtn from "../../css/baseStyles.module.css";
-  grid-column: 1 / -1;
 }
 
 .fieldError {
@@ -26,6 +25,11 @@
   animation: fadeIn 0.3s ease-in;
   position: absolute;
   top: 100%;
+}
+
+.registerField {
+  composes: input from "../../css/baseStyles.module.css";
+  padding: 0.5rem 0.2rem;
 }
 
 .inputError {

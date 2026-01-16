@@ -41,13 +41,20 @@
 }
 
 .singleRequest {
-  composes: result from "../window.module.css";
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 6px;
+  box-shadow: var(--box-shadow);
+  outline: var(--outline-standard);
 }
 
+/* 
 .singleRequest:hover {
   background-color: var(--comp-color);
   color: var(--bg-primary);
-}
+} */
 
 .cancelBtn {
   composes: sideBtn from "../window.module.css";
@@ -60,4 +67,37 @@
 .singleRequest:hover .cancelBtn {
   background-color: var(--bg-primary);
   color: var(--comp-color);
+}
+
+.btnWrap {
+  display: flex;
+  gap: 1rem;
+}
+
+.acceptBtn {
+  outline: 1px solid var(--input-valid);
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+  font-weight: bold;
+  color: var(--input-valid);
+  font-weight: bold;
+}
+
+.acceptBtn:hover {
+  background-color: var(--input-valid);
+  color: var(--bg-primary);
+}
+
+.rejectBtn {
+  outline: 1px solid var(--error-input);
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+  font-weight: bold;
+  color: var(--error-input);
+  font-weight: bold;
+}
+
+.rejectBtn:hover {
+  background-color: var(--error-input);
+  color: var(--bg-primary);
 }

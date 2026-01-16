@@ -83,6 +83,7 @@ export const AuthProvider = ({ children }) => {
           method: "GET",
           credentials: "include",
         });
+        //TODO: SHOW ERRORS
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
           throw new Error(errorData.message || "Error: ${response.status}");
@@ -103,7 +104,9 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   return (
-    <AuthContext value={{ user, login, register }}>{children}</AuthContext>
+    <AuthContext value={{ user, login, register, setUser }}>
+      {children}
+    </AuthContext>
   );
 };
 
