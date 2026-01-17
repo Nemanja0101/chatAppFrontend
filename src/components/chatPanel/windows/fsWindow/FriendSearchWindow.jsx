@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import style from "./fsWindow.module.css";
-import { useInfo } from "../../../context/InfoContext";
+import { useInfo } from "../../../../context/InfoContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 

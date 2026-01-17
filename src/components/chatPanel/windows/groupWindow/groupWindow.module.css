@@ -1,0 +1,69 @@
+.overlay {
+  composes: overlay from "../../window.module.css";
+}
+
+.groupBox {
+  composes: defaultBox from "../../window.module.css";
+  padding: 2rem;
+  width: 45%;
+  gap: 1.4rem;
+}
+
+.heading {
+  composes: heading from "../../../../css/baseStyles.module.css";
+}
+
+.subheading {
+  composes: subheading from "../../../../css/baseStyles.module.css";
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  outline: var(--outline-standard);
+  font-size: 1rem;
+}
+
+.usersBox {
+  width: 100%;
+  min-height: 30vh;
+  max-height: 35vh;
+  overflow-y: auto;
+  outline: var(--outline-standard);
+  border-radius: 6px;
+}
+
+.userRow {
+  padding: 0.6rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+.userRow:hover {
+  background-color: var(--accent-color);
+  color: var(--bg-primary);
+}
+
+.selected {
+  background-color: var(--comp-color);
+  color: var(--bg-primary);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.primaryBtn {
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
+  width: 40%;
+}
+
+.closeBtn {
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
+  width: 40%;
+}

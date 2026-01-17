@@ -1,9 +1,9 @@
 .overlay {
-  composes: overlay from "../window.module.css";
+  composes: overlay from "../../window.module.css";
 }
 
 .requestsBox {
-  composes: defaultBox from "../window.module.css";
+  composes: defaultBox from "../../window.module.css";
   padding: 2rem;
 }
 
@@ -13,7 +13,7 @@
   gap: 3rem;
 }
 .tabBtn {
-  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
   border-radius: 10px;
   font-size: 1.1rem;
 }
@@ -29,11 +29,11 @@
 }
 
 .subheading {
-  composes: subheading from "../../../css/baseStyles.module.css";
+  composes: subheading from "../../../../css/baseStyles.module.css";
 }
 
 .closeBtn {
-  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
   border-radius: 10px;
   margin: 0;
   font-size: 1.8rem;
@@ -57,11 +57,11 @@
 } */
 
 .cancelBtn {
-  composes: sideBtn from "../window.module.css";
+  composes: sideBtn from "../../window.module.css";
 }
 
 .name {
-  composes: name from "../window.module.css";
+  composes: name from "../../window.module.css";
 }
 
 .singleRequest:hover .cancelBtn {

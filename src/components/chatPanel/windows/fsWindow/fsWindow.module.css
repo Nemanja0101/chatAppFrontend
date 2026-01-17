@@ -1,19 +1,19 @@
 .overlay {
-  composes: overlay from "../window.module.css";
+  composes: overlay from "../../window.module.css";
 }
 
 .friendBox {
-  composes: defaultBox from "../window.module.css";
+  composes: defaultBox from "../../window.module.css";
   padding: 2rem; /* reduce excessive padding */
   gap: 1rem;
 }
 
 .heading {
-  composes: heading from "../../../css/baseStyles.module.css";
+  composes: heading from "../../../../css/baseStyles.module.css";
 }
 
 .input {
-  composes: input from "../../../css/baseStyles.module.css";
+  composes: input from "../../../../css/baseStyles.module.css";
 }
 
 .searchResults {
@@ -32,7 +32,7 @@
 }
 
 .singleResult {
-  composes: result from "../window.module.css";
+  composes: result from "../../window.module.css";
   width: 100%;
 }
 
@@ -42,18 +42,18 @@
 }
 
 .name {
-  composes: name from "../window.module.css";
+  composes: name from "../../window.module.css";
 }
 
 .addBtn {
-  composes: sideBtn from "../window.module.css";
+  composes: sideBtn from "../../window.module.css";
 }
 
 .closeBtn {
-  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
   width: 50%;
 }
 
 .result {
-  composes: result from "../window.module.css";
+  composes: result from "../../window.module.css";
 }

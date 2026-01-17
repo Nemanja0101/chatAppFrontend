@@ -1,23 +1,23 @@
 .overlay {
-  composes: overlay from "../window.module.css";
+  composes: overlay from "../../window.module.css";
 }
 
 .flBox {
-  composes: defaultBox from "../window.module.css";
+  composes: defaultBox from "../../window.module.css";
   padding: 2rem;
 }
 
 .heading {
-  composes: heading from "../../../css/baseStyles.module.css";
+  composes: heading from "../../../../css/baseStyles.module.css";
 }
 
 .closeBtn {
-  composes: defaultBtn from "../../../css/baseStyles.module.css";
+  composes: defaultBtn from "../../../../css/baseStyles.module.css";
   width: 50%;
 }
 
 .subheading {
-  composes: subheading from "../../../css/baseStyles.module.css";
+  composes: subheading from "../../../../css/baseStyles.module.css";
 }
 
 .resultsWrap {

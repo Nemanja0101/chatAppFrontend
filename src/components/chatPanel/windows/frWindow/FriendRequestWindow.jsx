@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import style from "./frWindow.module.css";
-import { useInfo } from "../../../context/InfoContext";
+import { useInfo } from "../../../../context/InfoContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -93,7 +93,7 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
     } catch (err) {
       showInfo({ type: "error", message: err.message });
     } finally {
-      getReceivedRequests();
+      getSentRequests();
     }
   }
 

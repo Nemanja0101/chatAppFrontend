@@ -1,13 +1,18 @@
 import { createContext, useContext, useRef, useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
+import { useInfo } from "./InfoContext";
 
 let ConvesationContext = createContext(null);
 
+const baseUrl = import.meta.env.VITE_APP_URL;
+
 export default function ConversationProvider({ children }) {
+  const [friends, setFriends] = useState([]);
   const [conversations, setConversations] = useState([]);
   const [currentActiveConversation, setCurrentActiveConversation] =
     useState(null);
   const { user } = useAuth();
+  const { showInfo } = useInfo();
 
   const userRef = useRef(user);
 
@@ -15,10 +20,35 @@ export default function ConversationProvider({ children }) {
   //so the username ends up being empty at consumption time
   useEffect(() => {
     userRef.current = user;
+    if (!user?.username) return;
+    getFriends();
   }, [user]);
 
   const setMessagesRef = useRef(function () {});
   const activeConvoIdRef = useRef(null);
+
+  async function getFriends() {
+    try {
+      const url = `${baseUrl}/api/v1/friends/myFriends`;
+      let response = await fetch(url, {
+        method: "GET",
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || `Error: ${response.status}`);
+      }
+
+      setFriends(data);
+
+      console.log(data);
+    } catch (error) {
+      // rethrow for UI
+      throw error;
+    }
+  }
 
   function determineIncomingMessageDestination(message) {
     // console.log("Whole message:" + message);

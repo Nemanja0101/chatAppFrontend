@@ -6,6 +6,7 @@ import { useAuth } from "../../../context/AuthContext";
 import { useInfo } from "../../../context/InfoContext";
 import { useConvoContext } from "../../../context/ConversationContext";
 import { useStomp } from "../../../context/StompContext";
+import { useFriends } from "../../../context/FriendsContext";
 
 export default function LogoutWindow({ isToggled, toggleWindow }) {
   const navigate = useNavigate();
@@ -13,6 +14,7 @@ export default function LogoutWindow({ isToggled, toggleWindow }) {
   const { showInfo } = useInfo();
   const { setConversations, setActiveConversation } = useConvoContext();
   const { disconnect } = useStomp();
+  const { setFriends } = useFriends();
 
   async function handleLogout() {
     try {
@@ -29,6 +31,7 @@ export default function LogoutWindow({ isToggled, toggleWindow }) {
       disconnect();
       setConversations([]);
       setActiveConversation(null);
+      setFriends([]);
       navigate("/");
     } catch (error) {
       showInfo({ type: "error", message: error.message });

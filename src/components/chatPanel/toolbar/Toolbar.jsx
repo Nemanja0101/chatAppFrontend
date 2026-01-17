@@ -1,9 +1,16 @@
 import { useState } from "react";
-import FriendRequestsWindow from "../frWindow/FriendRequestWindow";
-import FriendSearchWindow from "../fsWindow/FriendSearchWindow";
-import FriendListWindow from "../flWindow/FriendListWindow";
+import FriendRequestsWindow from "../windows/frWindow/FriendRequestWindow";
+import FriendSearchWindow from "../windows/fsWindow/FriendSearchWindow";
+import FriendListWindow from "../windows/flWindow/FriendListWindow";
 import LogoutWindow from "../logoutWindow/LogoutWindow";
-import { LogOut, UserRoundPlus, ArrowLeftRight, Users } from "lucide-react";
+import GroupWindow from "../windows/groupWindow/GroupWindow";
+import {
+  LogOut,
+  UserRoundPlus,
+  ArrowLeftRight,
+  Users,
+  UserRoundSearch,
+} from "lucide-react";
 import style from "./toolbar.module.css";
 
 export default function Toolbar({ addConversation }) {
@@ -11,6 +18,7 @@ export default function Toolbar({ addConversation }) {
   const [friendRequestTabOpen, setFriendRequestTabOpen] = useState(false);
   const [friendsList, setFriendsListOpen] = useState(false);
   const [logoutWindow, setLogoutWindow] = useState(false);
+  const [createGroupWindow, setGroupWindowOpen] = useState(false);
 
   return (
     <>
@@ -36,6 +44,13 @@ export default function Toolbar({ addConversation }) {
           <button
             className={style.btn}
             onClick={() => setFriendsListOpen(!friendsList)}
+          >
+            <UserRoundSearch />
+          </button>
+
+          <button
+            className={style.btn}
+            onClick={() => setGroupWindowOpen(!createGroupWindow)}
           >
             <Users />
           </button>
@@ -65,6 +80,12 @@ export default function Toolbar({ addConversation }) {
       )}
       {logoutWindow && (
         <LogoutWindow isToggled={logoutWindow} toggleWindow={setLogoutWindow} />
+      )}
+      {createGroupWindow && (
+        <GroupWindow
+          isToggled={GroupWindow}
+          toggleWindow={setGroupWindowOpen}
+        />
       )}
     </>
   );

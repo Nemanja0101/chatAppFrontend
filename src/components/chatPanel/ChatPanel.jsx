@@ -2,7 +2,7 @@ import Toolbar from "./toolbar/Toolbar";
 import style from "./chatPanel.module.css";
 import LeftPanel from "./panels/leftPanel";
 import RightPanel from "./panels/rigthPanel";
-
+import { FriendsProvider } from "../../context/FriendsContext";
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function ChatPanel() {
@@ -14,10 +14,12 @@ export default function ChatPanel() {
   // }, []);
 
   return (
-    <div className={style.chatPanelWrap}>
-      <Toolbar />
-      <LeftPanel />
-      <RightPanel />
-    </div>
+    <FriendsProvider>
+      <div className={style.chatPanelWrap}>
+        <Toolbar />
+        <LeftPanel />
+        <RightPanel />
+      </div>
+    </FriendsProvider>
   );
 }

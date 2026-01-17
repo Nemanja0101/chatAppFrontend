@@ -1,40 +1,22 @@
 import { useEffect, useState } from "react";
 import style from "./flWindow.module.css";
-import { useInfo } from "../../../context/InfoContext";
-import { useConvoContext } from "../../../context/ConversationContext";
+import { useInfo } from "../../../../context/InfoContext";
+import { useConvoContext } from "../../../../context/ConversationContext";
+import { useFriends } from "../../../../context/FriendsContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function FriendListWindow({ isToggled, toggleWindow }) {
-  const [friendsList, setFriendsList] = useState([]);
-
   const { showInfo } = useInfo();
   const { addConversation } = useConvoContext();
+  const { getFriends, friends } = useFriends();
 
   useEffect(() => {
-    async function getFriends() {
-      try {
-        const url = `${baseUrl}/api/v1/friends/myFriends`;
-        let response = await fetch(url, {
-          method: "GET",
-          credentials: "include",
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || `Error: ${response.status}`);
-        }
-
-        setFriendsList(data);
-        data.message &&
-          showInfo({ type: "confirmation", message: data.message });
-      } catch (error) {
-        showInfo({ type: "error", message: err.message });
-      }
+    try {
+      getFriends();
+    } catch (error) {
+      showInfo({ type: "error", message: error.message });
     }
-
-    getFriends();
   }, []);
 
   async function startConversation(username) {
@@ -71,10 +53,10 @@ export default function FriendListWindow({ isToggled, toggleWindow }) {
         {/* <h1 className={style.heading}>Friends list</h1> */}
 
         <ul className={style.resultsWrap}>
-          {friendsList?.length == 0 ? (
+          {friends?.length == 0 ? (
             <li className={style.subheading}>No friends found</li>
           ) : (
-            friendsList.map((friend) => {
+            friends.map((friend) => {
               return (
                 <li className={style.result} key={friend.username}>
                   {friend.username}
