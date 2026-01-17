@@ -13,7 +13,11 @@ const StompContext = createContext();
 export const StompProvider = ({ children }) => {
   const clientRef = useRef(null);
   const [connected, setConnected] = useState(false);
-  const { determineIncomingMessageDestination } = useConvoContext();
+  const {
+    determineIncomingMessageDestination,
+    addConversation,
+    conversations,
+  } = useConvoContext();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -42,7 +46,16 @@ export const StompProvider = ({ children }) => {
       });
 
       client.subscribe("/user/queue/private", (msg) => {
-        determineIncomingMessageDestination(JSON.parse(msg.body));
+        const data = JSON.parse(msg.body);
+
+        if (data.action === "ADDED_TO_GROUP") {
+          console.log("USER ADDED TO GROUP:");
+          console.log(data);
+
+          addConversation(data.conversation);
+        }
+
+        determineIncomingMessageDestination(data);
       });
     };
 
@@ -64,6 +77,29 @@ export const StompProvider = ({ children }) => {
       client.deactivate();
     };
   }, [user]);
+
+  useEffect(() => {
+    if (!connected || !clientRef.current) return;
+
+    const subscriptions = [];
+
+    conversations.forEach((convo) => {
+      const topic = `/topic/group.${convo.id}`;
+
+      console.log("Subscribing to existing conversation topic:", topic);
+
+      const sub = clientRef.current.subscribe(topic, (msg) => {
+        const messageData = JSON.parse(msg.body);
+        determineIncomingMessageDestination(messageData);
+      });
+
+      subscriptions.push(sub);
+    });
+
+    return () => {
+      subscriptions.forEach((s) => s.unsubscribe());
+    };
+  }, [conversations, connected]);
 
   const disconnect = () => {
     if (clientRef.current && connected) {

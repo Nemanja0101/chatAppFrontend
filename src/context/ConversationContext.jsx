@@ -93,6 +93,9 @@ export default function ConversationProvider({ children }) {
   }
 
   function addConversation(convObject) {
+    console.log("trying to add this conversation:");
+    console.log(convObject);
+
     setConversations((prev) =>
       prev.some((convo) => convo.id === convObject.id)
         ? prev

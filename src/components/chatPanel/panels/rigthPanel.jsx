@@ -47,6 +47,10 @@ export default function RightPanel() {
       status: "sending",
     };
 
+    const destination = currentActiveConversation.group
+      ? "/app/group"
+      : "/app/chat";
+
     setMessages((prev) => [...prev, probableMessage]);
 
     if (
@@ -54,7 +58,9 @@ export default function RightPanel() {
       currentActiveConversation.id != null &&
       currentActiveConversation.id != undefined
     ) {
-      message.trim() != "" && sendMessage("/app/chat", probableMessage);
+      console.log("BELGRADE:");
+      console.log(destination);
+      message.trim() != "" && sendMessage(destination, probableMessage);
       setMessage("");
     } else {
       alert("You are not connected to the chat, try logging in again");
@@ -111,6 +117,7 @@ export default function RightPanel() {
                 isMine ? style.mine : style.theirs
               }`}
             >
+              <p className={style.messageFrom}>{msg.from}</p>
               <p className={style.messageContent}>{msg.content}</p>
               <div className={style.messageMeta}>
                 <span className={style.messageTime}>{time}</span>

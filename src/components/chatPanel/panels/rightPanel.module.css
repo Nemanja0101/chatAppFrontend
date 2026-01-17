@@ -49,6 +49,12 @@
 
 .messageContent {
   margin: 0;
+  font-size: 0.9rem;
+}
+
+.messageFrom {
+  font-size: 0.9rem;
+  font-weight: bold;
 }
 
 .messageTime {
