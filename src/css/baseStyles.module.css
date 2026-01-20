@@ -19,7 +19,7 @@
 }
 
 .defaultColors {
-  background-color: var(--bg-primary);
+  background-color: var(--box-primary);
   color: var(--text-primary);
 }
 
@@ -61,7 +61,7 @@
 }
 
 .subheading {
-  color: var(--subheading-color);
+  color: var(--text-primary);
   text-transform: uppercase;
   font-weight: bold;
   text-box-trim: trim-both;
@@ -84,7 +84,7 @@
   padding-left: 0.6rem;
   border-radius: 8px;
 
-  background: rgba(241, 239, 243, 0.852);
+  background: var(--input-primary);
   backdrop-filter: blur(5px);
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.199);
 
@@ -110,7 +110,7 @@
 
 .defaultBtn {
   background-color: var(--comp-color);
-  color: var(--bg-primary);
+  color: var(--text-primary);
   outline: none;
   border: 0.5px solid var(--comp-color);
   font-weight: bold;
@@ -125,7 +125,6 @@
 
 .defaultBtn:hover {
   background-color: var(--bg-primary);
-  color: var(--comp-color);
   cursor: pointer;
 }
 

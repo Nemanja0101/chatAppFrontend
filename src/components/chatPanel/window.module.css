@@ -10,7 +10,7 @@
   z-index: 999999;
 }
 .defaultBox {
-  background-color: var(--bg-primary);
+  background-color: var(--box-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,7 +19,8 @@
   max-height: 80vh;
   gap: 1.7rem;
   border-radius: 10px;
-  box-shadow: var(--box-shadowPurple);
+  /* box-shadow: var(--box-shadowPurple); */
+  box-shadow: none;
   transition: height 0.3s ease;
 }
 
@@ -29,13 +30,11 @@
   align-items: center;
   padding: 0.6rem;
   border-radius: 6px;
-  box-shadow: var(--box-shadow);
-  outline: var(--outline-standard);
+  background-color: var(--input-primary);
 }
 
 .result:hover {
   background-color: var(--comp-color);
-  color: var(--bg-primary);
 }
 
 .name {
@@ -44,7 +43,7 @@
 
 .sideBtn {
   background-color: var(--comp-color);
-  color: var(--bg-primary);
+  color: var(--text-primary);
   outline: none;
   font-weight: bold;
   font-size: 1rem;

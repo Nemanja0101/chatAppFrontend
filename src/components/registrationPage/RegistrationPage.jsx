@@ -39,7 +39,7 @@ export function RegisterWindow() {
         formData.email,
         formData.username,
         formData.password,
-        formData.confirmPassword
+        formData.confirmPassword,
       );
 
       if (status) {
@@ -79,7 +79,7 @@ export function RegisterWindow() {
       if (!emailPattern.test(formData.email) && formData.email != "") {
         newMap.set(
           "email",
-          "Invalid email format, example format: example@email.com, example@email.edu.rs"
+          "Invalid email format, example format: example@email.com, example@email.edu.rs",
         );
       } else {
         newMap.delete("email");
@@ -88,7 +88,7 @@ export function RegisterWindow() {
       if (!passwordPattern.test(formData.password) && formData.password != "") {
         newMap.set(
           "password",
-          "8+ chars, 1 uppercase and lowercase, 1 number, 1 symbol (@,#,$,%,^,&,+,=,!,?)"
+          "8+ chars, 1 uppercase and lowercase, 1 number, 1 symbol (@,#,$,%,^,&,+,=,!,?)",
         );
       } else {
         newMap.delete("password");
@@ -110,7 +110,7 @@ export function RegisterWindow() {
     errorMessages.has("confirmPassword");
 
   return (
-    <div>
+    <div className={style.background}>
       <form className={style.registerForm} onSubmit={handleSubmit}>
         <h1 className={style.heading}>Register</h1>
 

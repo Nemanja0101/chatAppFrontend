@@ -18,10 +18,10 @@
 }
 
 .input {
-  width: 100%;
+  width: 97%;
   padding: 0.6rem;
   border-radius: 6px;
-  outline: var(--outline-standard);
+  background-color: var(--box-accent);
   font-size: 1rem;
 }
 
@@ -30,25 +30,23 @@
   min-height: 30vh;
   max-height: 35vh;
   overflow-y: auto;
-  outline: var(--outline-standard);
+  background-color: var(--box-accent);
   border-radius: 6px;
 }
 
 .userRow {
   padding: 0.6rem;
   cursor: pointer;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgb(255, 255, 255);
   font-weight: bold;
 }
 
 .userRow:hover {
   background-color: var(--accent-color);
-  color: var(--bg-primary);
 }
 
 .selected {
   background-color: var(--comp-color);
-  color: var(--bg-primary);
 }
 
 .actions {
@@ -61,9 +59,15 @@
 .primaryBtn {
   composes: defaultBtn from "../../../../css/baseStyles.module.css";
   width: 40%;
+  background-color: var(--input-primary);
+  outline: none;
+  border: none;
 }
 
 .closeBtn {
   composes: defaultBtn from "../../../../css/baseStyles.module.css";
   width: 40%;
+  background-color: var(--input-primary);
+  outline: none;
+  border: none;
 }

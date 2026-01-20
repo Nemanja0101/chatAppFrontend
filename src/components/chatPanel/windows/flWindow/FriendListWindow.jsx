@@ -3,6 +3,7 @@ import style from "./flWindow.module.css";
 import { useInfo } from "../../../../context/InfoContext";
 import { useConvoContext } from "../../../../context/ConversationContext";
 import { useFriends } from "../../../../context/FriendsContext";
+import { MessageCirclePlus } from "lucide-react";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -64,7 +65,7 @@ export default function FriendListWindow({ isToggled, toggleWindow }) {
                     onClick={() => startConversation(friend.username)}
                     className={style.sideBtn}
                   >
-                    chat
+                    <MessageCirclePlus />
                   </button>
                 </li>
               );

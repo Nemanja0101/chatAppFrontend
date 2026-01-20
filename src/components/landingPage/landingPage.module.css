@@ -1,26 +1,32 @@
 .pageHeader {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  width: 100vw;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  font-size: 2rem;
+  width: 100%;
+  padding: 2.5rem 7rem 1rem 0rem;
   display: flex;
+  flex-direction: row-reverse;
+  gap: 1rem;
   align-items: center;
-  justify-content: center;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 3px;
+  justify-content: end;
+  position: relative;
+  z-index: 10;
+  font-weight: bold;
 }
 
 .headerText {
-  font-weight: bold;
-  font-size: 2.4rem;
+  font-size: 3rem;
+}
+
+.navText {
+  font-size: 1.5rem;
 }
 
 .mainContentWrap {
   display: flex;
   padding: 5rem;
   color: var(--text-primary);
-  background-color: (--bg-primary);
+  background-color: var(--bg-primary);
+  min-height: 90vh;
 }
 
 .mainContentWrap > * {
@@ -33,12 +39,21 @@
 }
 
 .heading {
+  height: 13rem;
   font-size: 5rem;
+  line-height: 1.2;
+  position: relative;
+}
+
+.placeholder {
+  visibility: hidden;
+  position: absolute;
 }
 
 .subHeading {
+  height: 2rem;
   font-size: 1.7rem;
-  color: rgb(46, 51, 66);
+  color: var(--accent-color);
 }
 
 .buttonNavWrap {
@@ -55,16 +70,63 @@
   border-radius: 10px;
   font-size: 1.2rem;
   font-weight: bold;
-  box-shadow: 3px 3px 10px rgba(5, 9, 48, 0.5), 6px 6px 14px rgba(5, 9, 48, 0.4),
-    8px 8px rgba(5, 9, 50, 0.3);
+  /* box-shadow: var(--box-shadowPurpleComp); */
+  /* 3px 3px 10px rgba(5, 9, 48, 0.5),
+    6px 6px 14px rgba(5, 9, 48, 0.4),
+    8px 8px rgba(5, 9, 50, 0.3); */
+  background-color: var(--comp-color);
   transition: 0.2s ease-out;
+  animation: enterFromBottomRight 1s ease-out forwards;
+}
+
+@keyframes enterFromBottomRight {
+  from {
+    transform: translate(60px, 60px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
 }
 
 .navBtn:hover {
   cursor: pointer;
   transform: translate(10px, 5px) scale(1.1);
-  box-shadow: -3px -3px 10px rgba(5, 9, 48, 0.5),
-    -6px -6px 14px rgba(5, 9, 48, 0.4), -8px -8px rgba(5, 9, 50, 0.3);
+  box-shadow: var(--box-shadowPurpleInverse);
+  /* -3px -3px 10px rgba(5, 9, 48, 0.5),
+    -6px -6px 14px rgba(5, 9, 48, 0.4),
+    -8px -8px rgba(5, 9, 50, 0.3); */
   color: var(--bg-primary);
   background-color: var(--text-primary);
+}
+
+.rightPanel {
+  background: url("../../../public/assets/svgs/heroBanner.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  position: relative;
+}
+
+.imageDesc {
+  position: absolute;
+  bottom: 0%;
+  right: 0%;
+}
+
+.footerWrap {
+  position: static;
+  font-size: 0.7rem;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 10vh;
+  max-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--box-primary);
+  color: white;
 }

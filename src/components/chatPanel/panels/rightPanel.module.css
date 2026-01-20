@@ -22,6 +22,7 @@
   gap: 0.5rem;
   padding-right: 1rem;
   padding-left: 1rem;
+  padding: 1rem 1rem 0rem 1rem;
 }
 
 .messageBubble {
@@ -41,8 +42,8 @@
 }
 
 .theirs {
-  background-color: #e5e5ea;
-  color: black;
+  background-color: var(--box-primary);
+  color: var(--textPrimary);
   align-self: flex-start;
   border-bottom-left-radius: 0;
 }
@@ -92,10 +93,9 @@
   padding-left: 1.5rem;
   padding-right: 6rem;
 
-  background-color: var(--bg-primary);
+  background-color: var(--box-primary);
   color: var(--textPrimary);
 
-  border: var(--outline-standard);
   border-radius: 1rem;
 
   outline: none;
@@ -112,7 +112,6 @@
 }
 
 .sendBtn {
-  background-color: transparent;
   font-size: 1rem;
   font-weight: bold;
   height: 3rem;
@@ -126,7 +125,7 @@
 
   transition: all 0.2s ease;
   background-color: var(--comp-color);
-  color: var(--bg-primary);
+  color: var(--textPrimary);
 }
 
 .sendBtn:hover {

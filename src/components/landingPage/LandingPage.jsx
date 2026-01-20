@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import landingPageStyle from "./landingPage.module.css";
 import { useAuth } from "../../context/AuthContext";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import Typed from "typed.js";
 
 export default function HomePageComp() {
   const { user, isAuthenticated } = useAuth();
@@ -15,10 +16,11 @@ export default function HomePageComp() {
   }, [user, navigate]);
 
   return (
-    <>
+    <div className={landingPageStyle.pageWrap}>
       <Header />
       <LandingPageContent />
-    </>
+      <Footer />
+    </div>
   );
 }
 
@@ -31,12 +33,46 @@ function Header() {
 }
 
 function LandingPageContent() {
+  const el = useRef(null);
+  const subHeaderEl = useRef(null);
+  const longestSubHeader = "Stay connected and close to your loved ones.";
+
+  useEffect(() => {
+    const typed = new Typed(el.current, {
+      strings: ["Fast and reliable chats"],
+      typeSpeed: 30,
+      showCursor: true,
+      cursorChar: "|",
+      onComplete: () => {
+        new Typed(subHeaderEl.current, {
+          strings: ["Stay connected and close to your loved ones."],
+          typeSpeed: 40,
+          showCursor: false,
+        });
+      },
+    });
+
+    return () => {
+      typed.destroy();
+    };
+  }, []);
+
+  const longestText = "Fast and reliable chats";
+
   return (
     <main className={landingPageStyle.mainContentWrap}>
       <section className={landingPageStyle.leftPanel}>
-        <h2 className={landingPageStyle.heading}>Fast and reliable chats.</h2>
+        <h2 className={landingPageStyle.heading}>
+          <span className={landingPageStyle.placeholder}>{longestText}</span>
+          <span ref={el}></span>
+        </h2>
+
+        {/* Subheading */}
         <h3 className={landingPageStyle.subHeading}>
-          Stay connected and close to your loved ones.
+          <span className={landingPageStyle.placeholder}>
+            {longestSubHeader}
+          </span>
+          <span ref={subHeaderEl}></span>
         </h3>
         <section
           aria-label="Navigation to login and register pages"
@@ -51,7 +87,20 @@ function LandingPageContent() {
         </section>
       </section>
 
-      <figure></figure>
+      <figure className={landingPageStyle.rightPanel}>
+        <p className={landingPageStyle.imageDesc}>
+          Image by: <a href="https://undraw.co">https://undraw.co</a>
+        </p>
+      </figure>
     </main>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className={landingPageStyle.footerWrap}>
+      <p> Personal project for SpringBoot practice </p>
+      <p> Author - Nemanja Marinković</p>
+    </footer>
   );
 }

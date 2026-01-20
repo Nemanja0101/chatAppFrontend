@@ -13,9 +13,22 @@
   gap: 3rem;
 }
 .tabBtn {
-  composes: defaultBtn from "../../../../css/baseStyles.module.css";
+  /* composes: defaultBtn from "../../../../css/baseStyles.module.css"; */
+  color: var(--text-primary);
+  outline: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+  background-color: var(--input-primary);
+  padding: 1rem 2rem;
+  border-radius: 5px;
+
   border-radius: 10px;
   font-size: 1.1rem;
+  transition: 0.2s ease-in-out;
+}
+
+.tabBtn:hover {
+  transform: scale(1.1);
 }
 
 .requestsWrap {
