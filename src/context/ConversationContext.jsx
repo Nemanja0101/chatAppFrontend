@@ -68,7 +68,7 @@ export default function ConversationProvider({ children }) {
       setMessagesRef.current((prev) => {
         if (message.from === userRef.current.username && message.tempId) {
           return prev.map((oldMsg) =>
-            oldMsg.tempId === message.tempId ? message : oldMsg
+            oldMsg.tempId === message.tempId ? message : oldMsg,
           );
         }
         return [...prev, message];
@@ -78,8 +78,8 @@ export default function ConversationProvider({ children }) {
         prev.map((convo) =>
           convo.id === message.conversationId
             ? { ...convo, unreadCount: convo.unreadCount + 1 }
-            : convo
-        )
+            : convo,
+        ),
       );
     }
   }
@@ -88,6 +88,7 @@ export default function ConversationProvider({ children }) {
   }
 
   function setActiveConversation(activeConvo) {
+    activeConvo.unreadCount = 0;
     setCurrentActiveConversation(activeConvo);
     activeConvoIdRef.current = activeConvo?.id || null;
   }
@@ -99,7 +100,7 @@ export default function ConversationProvider({ children }) {
     setConversations((prev) =>
       prev.some((convo) => convo.id === convObject.id)
         ? prev
-        : [...prev, convObject]
+        : [...prev, convObject],
     );
   }
 
@@ -129,7 +130,7 @@ export const useConvoContext = () => {
   const ctx = useContext(ConvesationContext);
   if (!ctx) {
     throw new Error(
-      "useConvoContext must be used inside ConversationContextProvider"
+      "useConvoContext must be used inside ConversationContextProvider",
     );
   }
 

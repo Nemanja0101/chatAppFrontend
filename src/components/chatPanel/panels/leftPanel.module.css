@@ -10,6 +10,11 @@
     rgba(0, 0, 0, 0.6) 1px 2px 1px -3px;
 }
 
+.userStripe {
+  box-shadow: rgba(48, 48, 95, 0.7) 0px 2px;
+  padding: 0.5rem 0rem;
+}
+
 .avatarBox {
   display: flex;
   align-items: center;

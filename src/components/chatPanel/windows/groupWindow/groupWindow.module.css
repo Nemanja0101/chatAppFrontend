@@ -67,7 +67,7 @@
 .closeBtn {
   composes: defaultBtn from "../../../../css/baseStyles.module.css";
   width: 40%;
-  background-color: var(--input-primary);
+  background-color: var(--comp-color);
   outline: none;
   border: none;
 }

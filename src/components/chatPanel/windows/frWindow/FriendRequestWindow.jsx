@@ -113,7 +113,7 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
 
       if (Array.isArray(data.content)) {
         setReceivedRequests((prev) =>
-          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
+          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content],
         );
       } else {
         setReceivedRequests([]);
@@ -141,7 +141,7 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
 
       if (Array.isArray(data.content)) {
         setSentRequests((prev) =>
-          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content]
+          pageAndSize[0] === 0 ? data.content : [...prev, ...data.content],
         );
       } else {
         setSentRequests([]);
@@ -157,7 +157,7 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
       <div className={style.requestsBox}>
         <div className={style.tabWrap}>
           <button
-            className={style.tabBtn}
+            className={`${style.tabBtn} ${activeTab === "RECEIVED" ? style.tabBtnActive : ""}`}
             onFocus={getReceivedRequests}
             onClick={() => {
               setActiveTab("RECEIVED");
@@ -168,7 +168,7 @@ export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
             Received requests
           </button>
           <button
-            className={style.tabBtn}
+            className={`${style.tabBtn} ${activeTab === "SENT" ? style.tabBtnActive : ""}`}
             onClick={() => {
               setActiveTab("SENT");
               getSentRequests();

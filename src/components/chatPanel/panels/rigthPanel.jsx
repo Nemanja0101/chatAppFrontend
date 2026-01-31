@@ -58,8 +58,6 @@ export default function RightPanel() {
       currentActiveConversation.id != null &&
       currentActiveConversation.id != undefined
     ) {
-      console.log("BELGRADE:");
-      console.log(destination);
       message.trim() != "" && sendMessage(destination, probableMessage);
       setMessage("");
     } else {

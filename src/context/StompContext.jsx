@@ -35,7 +35,7 @@ export const StompProvider = ({ children }) => {
     client.onConnect = (frame) => {
       console.log(
         "Connected to borker, session ID: ",
-        frame.headers["session"]
+        frame.headers["session"],
       );
 
       setConnected(true);
@@ -48,12 +48,27 @@ export const StompProvider = ({ children }) => {
       client.subscribe("/user/queue/private", (msg) => {
         const data = JSON.parse(msg.body);
 
+        console.log("123:" + data);
+
         if (data.action === "ADDED_TO_GROUP") {
           console.log("USER ADDED TO GROUP:");
           console.log(data);
 
           addConversation(data.conversation);
         }
+
+        if (data.action === "FIRST_MESSAGE_PER_CONVERSATION") {
+          console.log("AAAAA");
+          console.log(data);
+          addConversation(data.conversationDto);
+        }
+
+        //I THINK THIS IS OLD CODE:
+        // if (data.action === "INCOMING_CONVERSATION") {
+        //   console.log("INCOMING CHAT:");
+        //   console.log(data);
+        //   addConversation(data.conversationDto);
+        // }
 
         determineIncomingMessageDestination(data);
       });
@@ -123,14 +138,26 @@ export const StompProvider = ({ children }) => {
     }
   };
 
+  const markAsRead = (dest, conversationId) => {
+    if (clientRef.current && connected) {
+      clientRef.current.publish({
+        destination: dest,
+        body: JSON.stringify({
+          conversationId: conversationId,
+        }),
+      });
+    }
+  };
+
   const contextValue = useMemo(
     () => ({
       connected,
       sendMessage,
       client: clientRef.current,
       disconnect,
+      markAsRead,
     }),
-    [connected]
+    [connected],
   );
 
   return <StompContext value={contextValue}>{children}</StompContext>;

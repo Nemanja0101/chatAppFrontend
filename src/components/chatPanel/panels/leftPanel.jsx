@@ -2,12 +2,16 @@ import { useEffect, useState } from "react";
 import style from "./leftPanel.module.css";
 import { useConvoContext } from "../../../context/ConversationContext";
 import { useInfo } from "../../../context/InfoContext";
+import { useAuth } from "../../../context/AuthContext";
+import { useStomp } from "../../../context/StompContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function LeftPanel() {
   const { conversations, setAll, setActiveConversation } = useConvoContext();
   const { showInfo } = useInfo();
+  const { user } = useAuth();
+  const { markAsRead } = useStomp();
 
   useEffect(() => {
     async function getConvos() {
@@ -36,12 +40,21 @@ export default function LeftPanel() {
   console.log("All convos:");
   console.log(conversations);
 
+  function handleConversationBoxClicked(c) {
+    setActiveConversation(c);
+    markAsRead("/app/read", c.id);
+  }
+
   return (
     <div className={style.panel}>
+      <div aria-label="current user information" className={style.userStripe}>
+        {user.username}
+      </div>
+
       {conversations.map((c) => {
         return (
           <AvatarBox
-            onClick={() => setActiveConversation(c)}
+            onClick={() => handleConversationBoxClicked(c)}
             key={c.id}
             name={c.title}
             lastMessage={c.lastMessage}
@@ -60,9 +73,11 @@ function AvatarBox({ name, lastMessage, onClick, unreadCount }) {
         <p className={style.name}>{name}</p>
         <p className={style.lastMessage}>{lastMessage}</p>
       </div>
-      <div aria-label="Unread messages" className={style.unreadBubble}>
-        {unreadCount}
-      </div>
+      {unreadCount > 0 && (
+        <div aria-label="Unread messages" className={style.unreadBubble}>
+          {unreadCount}
+        </div>
+      )}
     </div>
   );
 }

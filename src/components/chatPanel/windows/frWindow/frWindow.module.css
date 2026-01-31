@@ -24,11 +24,15 @@
 
   border-radius: 10px;
   font-size: 1.1rem;
-  transition: 0.2s ease-in-out;
+  /* transition: 0.2s ease-in-out; */
 }
 
 .tabBtn:hover {
-  transform: scale(1.1);
+  background-color: var(--comp-color);
+}
+
+.tabBtnActive {
+  background-color: var(--comp-color) !important ;
 }
 
 .requestsWrap {
