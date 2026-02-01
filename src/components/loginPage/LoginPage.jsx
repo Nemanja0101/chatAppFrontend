@@ -1,10 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import style from "./loginPage.module.css";
 import { useAuth } from "../../context/AuthContext";
 import baseStyles from "../../css/baseStyles.module.css";
-
-const baseUrl = import.meta.env.VITE_APP_URL;
+import { useInfo } from "../../context/InfoContext";
 
 let errorsMap = new Map();
 errorsMap.set("email", false);
@@ -13,6 +12,7 @@ errorsMap.set("password", false);
 export function LoginWindow() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { showInfo } = useInfo();
 
   const [formData, setFormData] = useState({
     email: "",

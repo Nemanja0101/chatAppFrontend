@@ -13,7 +13,7 @@ export default function HomePageComp() {
     if (isAuthenticated) {
       navigate("/chatPanel");
     }
-  }, [user, navigate]);
+  }, [user, navigate, isAuthenticated]);
 
   return (
     <div className={landingPageStyle.pageWrap}>

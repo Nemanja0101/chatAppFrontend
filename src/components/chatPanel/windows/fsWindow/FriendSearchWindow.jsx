@@ -84,13 +84,13 @@ export default function FriendSearchWindow({ isToggled, toggleWindow }) {
           setSearchResults((prevResults) =>
             pageAndSize[0] === 0
               ? data.content
-              : [...prevResults, ...data.content]
+              : [...prevResults, ...data.content],
           );
           setMoreAvaliable(!data.last);
         }
       } catch (error) {
         if (error.name !== "AbortError") {
-          console.error("Fetch error: ", err);
+          console.error("Fetch error: ", error);
         }
       } finally {
         setIsLoading(false);

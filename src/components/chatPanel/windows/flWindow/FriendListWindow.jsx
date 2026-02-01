@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import style from "./flWindow.module.css";
 import { useInfo } from "../../../../context/InfoContext";
 import { useConvoContext } from "../../../../context/ConversationContext";
@@ -18,7 +18,7 @@ export default function FriendListWindow({ isToggled, toggleWindow }) {
     } catch (error) {
       showInfo({ type: "error", message: error.message });
     }
-  }, []);
+  }, [getFriends, showInfo]);
 
   async function startConversation(username) {
     try {

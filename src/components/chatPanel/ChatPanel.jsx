@@ -3,7 +3,6 @@ import style from "./chatPanel.module.css";
 import LeftPanel from "./panels/leftPanel";
 import RightPanel from "./panels/rigthPanel";
 import { FriendsProvider } from "../../context/FriendsContext";
-const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function ChatPanel() {
   // const { showInfo } = useInfo();

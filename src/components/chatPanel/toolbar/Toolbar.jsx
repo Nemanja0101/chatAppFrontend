@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import style from "./toolbar.module.css";
 
-export default function Toolbar({ addConversation }) {
+export default function Toolbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [friendRequestTabOpen, setFriendRequestTabOpen] = useState(false);
   const [friendsList, setFriendsListOpen] = useState(false);

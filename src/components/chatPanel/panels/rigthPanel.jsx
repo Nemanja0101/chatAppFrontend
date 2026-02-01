@@ -2,10 +2,10 @@ import { useEffect, useState, useRef } from "react";
 
 import { useStomp } from "../../../context/StompContext";
 import { useAuth } from "../../../context/AuthContext";
-import { useInfo } from "../../../context/InfoContext";
 import { useConvoContext } from "../../../context/ConversationContext";
 
 import style from "./rightPanel.module.css";
+import { useInfo } from "../../../context/InfoContext";
 
 const baseUrl = import.meta.env.VITE_APP_URL;
 
@@ -16,6 +16,7 @@ export default function RightPanel() {
   const [messages, setMessages] = useState([]);
   const [message, setMessage] = useState("");
   const { user } = useAuth();
+  const { showInfo } = useInfo();
 
   const lastMessageRef = useRef(null);
 
@@ -30,6 +31,12 @@ export default function RightPanel() {
   }, [messages]);
 
   useEffect(() => {
+    if (
+      currentActiveConversation === null ||
+      currentActiveConversation === undefined
+    ) {
+      return;
+    }
     reFetchMessages();
   }, [currentActiveConversation]);
 
@@ -81,7 +88,7 @@ export default function RightPanel() {
 
       setMessages(data.messages);
     } catch (error) {
-      showInfo({ type: "error", message: err.message });
+      showInfo({ type: "error", message: error.message });
     }
   }
 
@@ -95,7 +102,6 @@ export default function RightPanel() {
   function handleMessageChange(e) {
     setMessage(e.target.value);
   }
-  console.log(messages);
   return (
     <section aria-label="chat box display" className={style.chatContainer}>
       <section aria-label="Chat panel" className={style.chatBox}>

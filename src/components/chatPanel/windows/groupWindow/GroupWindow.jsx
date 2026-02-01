@@ -20,13 +20,13 @@ export default function GroupWindow({ isToggled, toggleWindow }) {
     } catch (error) {
       showInfo({ type: "error", message: error.message });
     }
-  }, []);
+  }, [getFriends, showInfo]);
 
   function toggleUser(user) {
     setSelectedUsers((prev) =>
       prev.some((id) => id === user.id)
         ? prev.filter((id) => id !== user.id)
-        : [...prev, user.id]
+        : [...prev, user.id],
     );
   }
 

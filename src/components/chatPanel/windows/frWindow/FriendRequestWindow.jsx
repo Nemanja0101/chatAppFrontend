@@ -5,6 +5,7 @@ import { useInfo } from "../../../../context/InfoContext";
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function FriendRequestsWindow({ isToggled, toggleWindow }) {
+  // TODO: come back here and fix pagination ?
   const [pageAndSize, setPageAndSize] = useState([0, 2]);
   const [receivedRequests, setReceivedRequests] = useState([]);
   const [sentRequests, setSentRequests] = useState([]);

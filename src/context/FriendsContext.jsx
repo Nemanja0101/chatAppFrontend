@@ -1,5 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useAuth } from "./AuthContext";
+import { createContext, useContext, useState } from "react";
 
 const FriendsContext = createContext(null);
 

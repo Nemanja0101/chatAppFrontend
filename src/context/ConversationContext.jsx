@@ -7,7 +7,8 @@ let ConvesationContext = createContext(null);
 const baseUrl = import.meta.env.VITE_APP_URL;
 
 export default function ConversationProvider({ children }) {
-  const [friends, setFriends] = useState([]);
+  //TODO: check the friends here
+  // const [friends, setFriends] = useState([]);
   const [conversations, setConversations] = useState([]);
   const [currentActiveConversation, setCurrentActiveConversation] =
     useState(null);
@@ -21,34 +22,34 @@ export default function ConversationProvider({ children }) {
   useEffect(() => {
     userRef.current = user;
     if (!user?.username) return;
-    getFriends();
   }, [user]);
 
   const setMessagesRef = useRef(function () {});
   const activeConvoIdRef = useRef(null);
 
-  async function getFriends() {
-    try {
-      const url = `${baseUrl}/api/v1/friends/myFriends`;
-      let response = await fetch(url, {
-        method: "GET",
-        credentials: "include",
-      });
+  // GET_FRIENDS feature moved to a separate context:
+  // async function getFriends() {
+  //   try {
+  //     const url = `${baseUrl}/api/v1/friends/myFriends`;
+  //     let response = await fetch(url, {
+  //       method: "GET",
+  //       credentials: "include",
+  //     });
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || `Error: ${response.status}`);
-      }
+  //     if (!response.ok) {
+  //       throw new Error(data.message || `Error: ${response.status}`);
+  //     }
 
-      setFriends(data);
+  //     setFriends(data);
 
-      console.log(data);
-    } catch (error) {
-      // rethrow for UI
-      throw error;
-    }
-  }
+  //     console.log(data);
+  //   } catch (error) {
+  //     // rethrow for UI
+  //     showInfo({ type: "error", message: error.message });
+  //   }
+  // }
 
   function determineIncomingMessageDestination(message) {
     // console.log("Whole message:" + message);

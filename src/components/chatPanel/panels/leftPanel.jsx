@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import style from "./leftPanel.module.css";
 import { useConvoContext } from "../../../context/ConversationContext";
 import { useInfo } from "../../../context/InfoContext";

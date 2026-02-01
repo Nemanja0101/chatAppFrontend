@@ -6,8 +6,6 @@ import { useAuth } from "../../context/AuthContext";
 import { useRef } from "react";
 import { useEffect } from "react";
 
-const baseUrl = import.meta.env.VITE_APP_URL;
-
 const passwordPattern =
   /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!?]).{8,}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
